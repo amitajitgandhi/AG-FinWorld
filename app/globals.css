@@ -1,0 +1,80 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body {
+    background-color: #f4f6f5;
+  }
+}
+
+/*
+  Everything below lives in the Tailwind "components" layer so that
+  utility classes (e.g. bg-gradient-to-br, text-white) applied alongside
+  these classes in JSX always win the cascade, instead of being silently
+  overridden by these base styles (which is what caused the "invisible
+  numbers" bug on the net-worth card).
+*/
+@layer components {
+  .card {
+    background: white;
+    border-radius: 1rem;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
+    padding: 1rem;
+  }
+
+  .input {
+    width: 100%;
+    border: 1px solid #d1d5db;
+    border-radius: 0.6rem;
+    padding: 0.65rem 0.8rem;
+    font-size: 1rem;
+    background: white;
+  }
+
+  .input:focus {
+    outline: none;
+    border-color: #1eae82;
+    box-shadow: 0 0 0 2px rgba(30, 174, 130, 0.2);
+  }
+
+  .label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #4b5563;
+    margin-bottom: 0.25rem;
+    display: block;
+  }
+
+  .btn-primary {
+    background-color: #128c69;
+    color: white;
+    font-weight: 600;
+    border-radius: 0.7rem;
+    padding: 0.75rem 1rem;
+    text-align: center;
+  }
+
+  .btn-primary:active {
+    background-color: #116f57;
+  }
+
+  .btn-secondary {
+    background-color: #f3f4f6;
+    color: #111827;
+    font-weight: 600;
+    border-radius: 0.7rem;
+    padding: 0.75rem 1rem;
+    text-align: center;
+  }
+
+  .btn-danger {
+    background-color: #fee2e2;
+    color: #b91c1c;
+    font-weight: 600;
+    border-radius: 0.7rem;
+    padding: 0.75rem 1rem;
+    text-align: center;
+  }
+}
