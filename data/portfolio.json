@@ -421,7 +421,7 @@
       "member": "Amit",
       "type": "asset",
       "category": "Bond",
-      "name": "GRIP Bond — INE2V4Q15027",
+      "name": "LoanX MoneyView - INE2V4Q15027",
       "institution": "GRIP",
       "currentValue": 98490.7,
       "investedValue": 98490.7,
@@ -430,7 +430,7 @@
       "maturityAmount": 13900,
       "notes": "ISIN INE2V4Q15027, 100000 units. Invested date is ESTIMATED (~1 month before first coupon) — not stated in the GRIP returns report, please confirm actual purchase date. Total expected pre-tax return over full term: ₹105740.0.",
       "createdAt": "2026-08-15T00:00:00.000Z",
-      "updatedAt": "2026-08-15T00:00:00.000Z",
+      "updatedAt": "2026-08-14T22:13:28.625Z",
       "status": "active",
       "valueHistory": [
         {
