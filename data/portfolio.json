@@ -936,7 +936,7 @@
       "member": "Rashmi",
       "type": "asset",
       "category": "Bond",
-      "name": "GRIP Bond — INE342T07569",
+      "name": "Navi — INE342T07569",
       "institution": "GRIP",
       "currentValue": 49681.19,
       "investedValue": 49681.19,
@@ -945,7 +945,7 @@
       "maturityAmount": 50435.6,
       "notes": "ISIN INE342T07569, 5 units. Invested date is ESTIMATED (~1 month before first coupon) — please confirm actual purchase date. Total expected pre-tax return over full term: ₹61485.85.",
       "createdAt": "2026-08-15T00:00:00.000Z",
-      "updatedAt": "2026-08-15T00:00:00.000Z",
+      "updatedAt": "2026-08-14T22:20:37.958Z",
       "status": "active",
       "valueHistory": [
         {
