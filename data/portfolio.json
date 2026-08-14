@@ -639,7 +639,7 @@
       "member": "Amit",
       "type": "asset",
       "category": "Bond",
-      "name": "GRIP Bond — INE342T07544",
+      "name": "Navi — INE342T07544",
       "institution": "GRIP",
       "currentValue": 100276.72,
       "investedValue": 100276.72,
@@ -648,7 +648,7 @@
       "maturityAmount": 101413.7,
       "notes": "ISIN INE342T07544, 10 units. Invested date is ESTIMATED (~1 month before first coupon) — not stated in the GRIP returns report, please confirm actual purchase date. Total expected pre-tax return over full term: ₹115786.3.",
       "createdAt": "2026-08-15T00:00:00.000Z",
-      "updatedAt": "2026-08-15T00:00:00.000Z",
+      "updatedAt": "2026-08-14T22:14:08.228Z",
       "status": "active",
       "valueHistory": [
         {
