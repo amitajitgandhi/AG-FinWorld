@@ -249,7 +249,7 @@
       "member": "Amit",
       "type": "asset",
       "category": "Bond",
-      "name": "GRIP Bond — INE583D07521",
+      "name": "Urgo Capital - INE583D07521",
       "institution": "GRIP",
       "currentValue": 9969.27,
       "investedValue": 9969.27,
@@ -258,7 +258,7 @@
       "maturityAmount": 10084.2,
       "notes": "ISIN INE583D07521, 10 units. Invested date is ESTIMATED (~1 month before first coupon) — not stated in the GRIP returns report, please confirm actual purchase date. Total expected pre-tax return over full term: ₹11626.1.",
       "createdAt": "2026-08-15T00:00:00.000Z",
-      "updatedAt": "2026-08-15T00:00:00.000Z",
+      "updatedAt": "2026-08-14T22:13:01.915Z",
       "status": "active",
       "valueHistory": [
         {
