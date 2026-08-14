@@ -17,12 +17,13 @@
       "member": "Amit",
       "type": "asset",
       "category": "Stocks",
-      "name": "Shares Portfolio",
+      "name": "Shares ",
       "currentValue": 76147,
       "investedValue": 39349,
       "createdAt": "2026-08-13T00:00:00.000Z",
-      "updatedAt": "2026-08-14T21:50:55.043Z",
-      "status": "active"
+      "updatedAt": "2026-08-14T22:20:01.140Z",
+      "status": "active",
+      "institution": "Kite"
     },
     {
       "id": "e3",
