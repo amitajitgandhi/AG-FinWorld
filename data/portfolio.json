@@ -82,9 +82,9 @@
       "category": "PPF/EPF",
       "name": "EPF Balance",
       "institution": "EPFO",
-      "currentValue": 2322681,
+      "currentValue": 2489382,
       "createdAt": "2026-08-13T00:00:00.000Z",
-      "updatedAt": "2026-08-13T00:00:00.000Z",
+      "updatedAt": "2026-08-14T21:57:09.895Z",
       "status": "active"
     },
     {
@@ -400,11 +400,11 @@
     },
     {
       "date": "2026-08-14",
-      "totalAssets": 9893910.5,
+      "totalAssets": 10060611.5,
       "totalLiabilities": 1899211,
-      "netWorth": 7994699.5,
+      "netWorth": 8161400.5,
       "byMember": {
-        "Amit": 4491219.5,
+        "Amit": 4657920.5,
         "Rashmi": 1674715,
         "Ajit": 1363714,
         "Suvarna": 465051
@@ -414,7 +414,7 @@
         "Stocks": 197074,
         "Personal Loan": 1899211,
         "Bank Account": 206363,
-        "PPF/EPF": 2322681,
+        "PPF/EPF": 2489382,
         "Other": 482695,
         "Bond": 912136.5,
         "Fixed Deposit": 2113365
