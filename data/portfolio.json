@@ -6,10 +6,10 @@
       "type": "asset",
       "category": "Mutual Fund",
       "name": "Mutual Fund Portfolio",
-      "currentValue": 2857034,
+      "currentValue": 2931358,
       "investedValue": 2196893,
       "createdAt": "2026-08-13T00:00:00.000Z",
-      "updatedAt": "2026-08-13T00:00:00.000Z",
+      "updatedAt": "2026-08-14T21:26:27.068Z",
       "status": "active"
     },
     {
@@ -400,17 +400,17 @@
     },
     {
       "date": "2026-08-14",
-      "totalAssets": 9815721.04,
+      "totalAssets": 9890045.04,
       "totalLiabilities": 1914751,
-      "netWorth": 7900970.039999999,
+      "netWorth": 7975294.039999999,
       "byMember": {
-        "Amit": 4385328.04,
+        "Amit": 4459652.04,
         "Rashmi": 1686877,
         "Ajit": 1363714,
         "Suvarna": 465051
       },
       "byCategory": {
-        "Mutual Fund": 3585272,
+        "Mutual Fund": 3659596,
         "Stocks": 193208.54,
         "Personal Loan": 1914751,
         "Bank Account": 206363,
