@@ -31,12 +31,12 @@
       "category": "Personal Loan",
       "name": "SBI Loan @ 9.8%",
       "institution": "SBI",
-      "currentValue": 1914751,
-      "investedValue": 1914751,
-      "interestRate": 9.8,
-      "notes": "Outstanding loan (e.g. loan against securities). Not the home loan.",
+      "currentValue": 1899211,
+      "investedValue": 2500000,
+      "interestRate": 8.55,
+      "notes": "Home Loan",
       "createdAt": "2026-08-13T00:00:00.000Z",
-      "updatedAt": "2026-08-13T00:00:00.000Z",
+      "updatedAt": "2026-08-14T21:53:47.004Z",
       "status": "active"
     },
     {
@@ -401,10 +401,10 @@
     {
       "date": "2026-08-14",
       "totalAssets": 9893910.5,
-      "totalLiabilities": 1914751,
-      "netWorth": 7979159.5,
+      "totalLiabilities": 1899211,
+      "netWorth": 7994699.5,
       "byMember": {
-        "Amit": 4475679.5,
+        "Amit": 4491219.5,
         "Rashmi": 1674715,
         "Ajit": 1363714,
         "Suvarna": 465051
@@ -412,7 +412,7 @@
       "byCategory": {
         "Mutual Fund": 3659596,
         "Stocks": 197074,
-        "Personal Loan": 1914751,
+        "Personal Loan": 1899211,
         "Bank Account": 206363,
         "PPF/EPF": 2322681,
         "Other": 482695,
