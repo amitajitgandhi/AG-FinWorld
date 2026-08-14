@@ -130,10 +130,10 @@
       "type": "asset",
       "category": "Stocks",
       "name": "Shares Portfolio",
-      "currentValue": 133089,
-      "investedValue": 68536,
+      "currentValue": 120927,
+      "investedValue": 68184,
       "createdAt": "2026-08-13T00:00:00.000Z",
-      "updatedAt": "2026-08-13T00:00:00.000Z",
+      "updatedAt": "2026-08-14T21:30:07.538Z",
       "status": "active"
     },
     {
@@ -400,18 +400,18 @@
     },
     {
       "date": "2026-08-14",
-      "totalAssets": 9898109.5,
+      "totalAssets": 9885947.5,
       "totalLiabilities": 1914751,
-      "netWorth": 7983358.5,
+      "netWorth": 7971196.5,
       "byMember": {
         "Amit": 4467716.5,
-        "Rashmi": 1686877,
+        "Rashmi": 1674715,
         "Ajit": 1363714,
         "Suvarna": 465051
       },
       "byCategory": {
         "Mutual Fund": 3659596,
-        "Stocks": 201273,
+        "Stocks": 189111,
         "Personal Loan": 1914751,
         "Bank Account": 206363,
         "PPF/EPF": 2322681,
