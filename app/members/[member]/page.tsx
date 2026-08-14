@@ -9,6 +9,23 @@ import { PortfolioData, MEMBERS, Member, Entry, Category } from '@/lib/types';
 import { CATEGORY_STYLE } from '@/lib/categoryStyle';
 import Loading from '@/components/Loading';
 
+/** Small "since last update" chip for entries with 2+ valueHistory points —
+ * mirrors TrendChip's positive/negative color language (brand green vs red)
+ * but as a compact inline pill rather than a full stat card. */
+function historyChip(entry: Entry): { text: string; positive: boolean } | null {
+  const history = entry.valueHistory;
+  if (!history || history.length < 2) return null;
+  const sorted = [...history].sort((a, b) => a.date.localeCompare(b.date));
+  const prev = sorted[sorted.length - 2];
+  const last = sorted[sorted.length - 1];
+  const changeAbs = last.currentValue - prev.currentValue;
+  if (changeAbs === 0) return null;
+  const changePct = prev.currentValue !== 0 ? (changeAbs / Math.abs(prev.currentValue)) * 100 : null;
+  const positive = changeAbs >= 0;
+  const pctText = changePct !== null ? `${Math.abs(changePct).toFixed(1)}%` : formatINR(Math.abs(changeAbs));
+  return { text: `${positive ? '▲' : '▼'} ${pctText} since last update`, positive };
+}
+
 export default function MemberPage() {
   const params = useParams<{ member: string }>();
   const member = params.member as Member;
@@ -98,6 +115,7 @@ export default function MemberPage() {
               {entries.map((entry) => {
                 const style = CATEGORY_STYLE[entry.category];
                 const isFdOrBond = entry.category === 'Fixed Deposit' || entry.category === 'Bond';
+                const chip = historyChip(entry);
                 return (
                   <Link
                     key={entry.id}
@@ -150,6 +168,15 @@ export default function MemberPage() {
                             <p className="text-xs text-gray-400">Invested {formatINR(entry.investedValue)}</p>
                           )}
                         </>
+                      )}
+                      {chip && (
+                        <p
+                          className={`mt-1 inline-block rounded-full px-2 py-0.5 text-[11px] font-semibold ${
+                            chip.positive ? 'bg-brand-50 text-brand-700' : 'bg-red-50 text-red-600'
+                          }`}
+                        >
+                          {chip.text}
+                        </p>
                       )}
                     </div>
                   </Link>

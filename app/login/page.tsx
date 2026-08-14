@@ -1,7 +1,7 @@
 'use client';
 
 import { Suspense, useState } from 'react';
-import { useRouter, useSearchParams } from 'next/navigation';
+import { useSearchParams } from 'next/navigation';
 
 export default function LoginPage() {
   return (
@@ -15,7 +15,6 @@ function LoginForm() {
   const [password, setPassword] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
-  const router = useRouter();
   const searchParams = useSearchParams();
 
   async function handleSubmit(e: React.FormEvent) {
@@ -35,8 +34,11 @@ function LoginForm() {
         return;
       }
       const next = searchParams.get('next') || '/';
-      router.push(next);
-      router.refresh();
+      // Full browser navigation (not router.push) so the request is guaranteed
+      // to include the just-set auth cookie and middleware sees it immediately.
+      // router.push/refresh here was leaving the button stuck on "Signing in..."
+      // because the client-side transition could race with middleware's cookie check.
+      window.location.href = next;
     } catch {
       setError('Something went wrong. Try again.');
       setLoading(false);

@@ -359,4 +359,6 @@ export const seedData: PortfolioData = {
       },
     },
   ],
+  manualSnapshots: [],
+  nextSnapshotSeq: 1,
 };

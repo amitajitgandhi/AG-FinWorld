@@ -75,6 +75,12 @@ export interface Entry {
   notes?: string;
   createdAt: string;
   updatedAt: string;
+  /** Per-entry value history so holdings that are revalued in place (e.g.
+   * Mutual Fund / Stocks) still show a progression over time. One point is
+   * recorded per distinct calendar day the entry's currentValue/investedValue
+   * changed (same-day edits upsert/overwrite that day's point rather than
+   * appending duplicates). date = YYYY-MM-DD. */
+  valueHistory?: { date: string; currentValue: number; investedValue?: number }[];
 }
 
 export interface Snapshot {
@@ -86,7 +92,42 @@ export interface Snapshot {
   byCategory: Record<string, number>;
 }
 
+/** Per-entry detail captured at the moment a manual snapshot is taken
+ * (active entries only). */
+export interface SnapshotEntryDetail {
+  id: string;
+  member: Member;
+  type: EntryType;
+  category: Category;
+  name: string;
+  currentValue: number;
+  investedValue?: number;
+}
+
+/** A manual, user-triggered, numbered point-in-time capture of the whole
+ * portfolio. `seq` is a permanent label — it is never reused, even after
+ * the snapshot it was assigned to is deleted (see PortfolioData.nextSnapshotSeq). */
+export interface ManualSnapshot {
+  seq: number;
+  takenAt: string; // full ISO timestamp (date + time)
+  totalAssets: number;
+  totalLiabilities: number;
+  netWorth: number;
+  byMember: Record<Member, number>;
+  byCategory: Record<string, number>;
+  entries: SnapshotEntryDetail[];
+}
+
 export interface PortfolioData {
   entries: Entry[];
+  /** Legacy auto-generated daily snapshots. Frozen historical artifact as
+   * of the manual snapshot feature — no longer written to, kept only for
+   * backward compatibility with any existing data. */
   snapshots: Snapshot[];
+  /** User-triggered, numbered, timestamped snapshots. Replaces the old
+   * automatic daily-snapshot mechanism going forward. */
+  manualSnapshots: ManualSnapshot[];
+  /** Always increments, even across deletions, so snapshot numbers are
+   * never reused. Starts at 1. */
+  nextSnapshotSeq: number;
 }

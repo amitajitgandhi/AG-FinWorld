@@ -16,12 +16,25 @@ import {
   Bar,
   Legend,
 } from 'recharts';
-import { apiGet } from '@/lib/useClient';
+import { apiGet, apiSend } from '@/lib/useClient';
 import { formatINR, formatPct, formatDate } from '@/lib/format';
 import { Insights } from '@/lib/portfolio';
 import { Category, PortfolioData } from '@/lib/types';
 import { CATEGORY_STYLE } from '@/lib/categoryStyle';
 import Loading from '@/components/Loading';
+
+function formatDateTime(iso: string): string {
+  if (!iso) return '';
+  const d = new Date(iso);
+  if (isNaN(d.getTime())) return iso;
+  return d.toLocaleString('en-IN', {
+    year: 'numeric',
+    month: 'short',
+    day: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+  });
+}
 
 // Fallback palette, only used if a category is somehow missing from
 // CATEGORY_STYLE (shouldn't happen — every Category has an entry there).
@@ -38,17 +51,60 @@ const FALLBACK_COLORS = [
 ];
 
 export default function InsightsPage() {
+  const [data, setData] = useState<PortfolioData | null>(null);
   const [insights, setInsights] = useState<Insights | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [snapshotBusy, setSnapshotBusy] = useState(false);
+  const [snapshotMessage, setSnapshotMessage] = useState<string | null>(null);
+
+  function refetch() {
+    return apiGet<{ data: PortfolioData; insights: Insights }>('/api/data')
+      .then((res) => {
+        setData(res.data);
+        setInsights(res.insights);
+      })
+      .catch((err) => setError(err.message));
+  }
 
   useEffect(() => {
-    apiGet<{ data: PortfolioData; insights: Insights }>('/api/data')
-      .then((res) => setInsights(res.insights))
-      .catch((err) => setError(err.message));
+    refetch();
   }, []);
 
+  async function handleTakeSnapshot() {
+    setSnapshotBusy(true);
+    setSnapshotMessage(null);
+    try {
+      await apiSend('/api/snapshots', 'POST');
+      await refetch();
+      setSnapshotMessage('Snapshot taken!');
+      setTimeout(() => setSnapshotMessage(null), 3000);
+    } catch (err) {
+      setError((err as Error).message);
+    } finally {
+      setSnapshotBusy(false);
+    }
+  }
+
+  async function handleDeleteSnapshot(seq: number) {
+    if (!confirm(`Delete Snapshot #${seq}? This cannot be undone.`)) return;
+    setSnapshotBusy(true);
+    try {
+      await apiSend(`/api/snapshots/${seq}`, 'DELETE');
+      await refetch();
+    } catch (err) {
+      setError((err as Error).message);
+    } finally {
+      setSnapshotBusy(false);
+    }
+  }
+
   if (error) return <p className="py-10 text-center text-red-600">{error}</p>;
-  if (!insights) return <Loading />;
+  if (!insights || !data) return <Loading />;
+
+  const manualSnapshots = [...data.manualSnapshots].sort((a, b) => b.seq - a.seq);
+  const snapshotTrendData = [...data.manualSnapshots]
+    .sort((a, b) => a.seq - b.seq)
+    .map((s) => ({ label: `#${s.seq}`, netWorth: s.netWorth }));
 
   const trendData = insights.snapshots.map((s) => ({
     date: formatDate(s.date),
@@ -63,6 +119,65 @@ export default function InsightsPage() {
   return (
     <div className="space-y-6 pb-8">
       <h1 className="text-lg font-bold">Insights</h1>
+
+      <section className="card">
+        <div className="flex items-center justify-between gap-2">
+          <h2 className="text-sm font-semibold text-gray-600">Snapshots</h2>
+          <button
+            type="button"
+            onClick={handleTakeSnapshot}
+            disabled={snapshotBusy}
+            className="btn-primary px-3 py-1.5 text-xs"
+          >
+            📸 Take Snapshot
+          </button>
+        </div>
+        {snapshotMessage && <p className="mt-2 text-xs font-medium text-brand-700">{snapshotMessage}</p>}
+
+        {snapshotTrendData.length >= 2 && (
+          <div className="mt-3 h-40 w-full">
+            <ResponsiveContainer width="100%" height="100%">
+              <LineChart data={snapshotTrendData} margin={{ top: 5, right: 10, left: -10, bottom: 0 }}>
+                <CartesianGrid strokeDasharray="3 3" vertical={false} />
+                <XAxis dataKey="label" tick={{ fontSize: 11 }} />
+                <YAxis
+                  tick={{ fontSize: 11 }}
+                  tickFormatter={(v) => `₹${(v / 100000).toFixed(0)}L`}
+                  width={50}
+                />
+                <Tooltip formatter={(v: number) => formatINR(v)} />
+                <Line type="monotone" dataKey="netWorth" stroke="#128c69" strokeWidth={2} dot={{ r: 3 }} />
+              </LineChart>
+            </ResponsiveContainer>
+          </div>
+        )}
+
+        <ul className="mt-3 divide-y divide-gray-100">
+          {manualSnapshots.length === 0 && (
+            <li className="py-2 text-sm text-gray-400">No snapshots yet — take your first one above.</li>
+          )}
+          {manualSnapshots.map((s) => (
+            <li key={s.seq} className="flex items-center justify-between py-2 text-sm">
+              <div>
+                <p className="font-medium">Snapshot #{s.seq}</p>
+                <p className="text-xs text-gray-400">{formatDateTime(s.takenAt)}</p>
+              </div>
+              <div className="flex items-center gap-3">
+                <span className="font-semibold text-brand-700">{formatINR(s.netWorth)}</span>
+                <button
+                  type="button"
+                  onClick={() => handleDeleteSnapshot(s.seq)}
+                  disabled={snapshotBusy}
+                  aria-label={`Delete Snapshot #${s.seq}`}
+                  className="text-gray-400 hover:text-red-600"
+                >
+                  🗑️
+                </button>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
 
       <section className="card">
         <h2 className="mb-2 text-sm font-semibold text-gray-600">Net Worth Trend</h2>

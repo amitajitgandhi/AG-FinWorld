@@ -52,6 +52,10 @@ export default function EntryForm({ mode, initial }: EntryFormProps) {
   const categories = type === 'asset' ? ASSET_CATEGORIES : LIABILITY_CATEGORIES;
   const isFdOrBond = category === 'Fixed Deposit' || category === 'Bond';
   const isBankAccount = category === 'Bank Account';
+  // A Fixed Deposit's "current value" is just a bookkeeping mirror of the
+  // invested/principal amount until it matures (the real payout is tracked
+  // separately via Maturity Amount), so don't make the user re-type it.
+  const isFixedDeposit = category === 'Fixed Deposit';
 
   function handleTypeChange(next: EntryType) {
     setType(next);
@@ -72,10 +76,21 @@ export default function EntryForm({ mode, initial }: EntryFormProps) {
     e.preventDefault();
     setError(null);
 
-    const parsedCurrent = parseFloat(currentValue);
-    if (Number.isNaN(parsedCurrent)) {
-      setError('Current value must be a number');
-      return;
+    let parsedCurrent: number;
+    if (isFixedDeposit && currentValue === '') {
+      // Default to the invested/principal value when left blank.
+      const fallback = parseFloat(investedValue);
+      if (Number.isNaN(fallback)) {
+        setError('Enter an invested value (current value defaults to it for FDs)');
+        return;
+      }
+      parsedCurrent = fallback;
+    } else {
+      parsedCurrent = parseFloat(currentValue);
+      if (Number.isNaN(parsedCurrent)) {
+        setError('Current value must be a number');
+        return;
+      }
     }
 
     const payload = {
@@ -219,24 +234,26 @@ export default function EntryForm({ mode, initial }: EntryFormProps) {
         )}
       </div>
 
-      <div>
-        <label className="label" htmlFor="currentValue">
-          Current Value (₹)
-        </label>
-        <input
-          id="currentValue"
-          className="input"
-          type="number"
-          inputMode="decimal"
-          value={currentValue}
-          onChange={(e) => setCurrentValue(e.target.value)}
-          required
-        />
-      </div>
+      {!isFixedDeposit && (
+        <div>
+          <label className="label" htmlFor="currentValue">
+            Current Value (₹)
+          </label>
+          <input
+            id="currentValue"
+            className="input"
+            type="number"
+            inputMode="decimal"
+            value={currentValue}
+            onChange={(e) => setCurrentValue(e.target.value)}
+            required
+          />
+        </div>
+      )}
 
       <div>
         <label className="label" htmlFor="investedValue">
-          Invested / Principal Value (optional)
+          {isFixedDeposit ? 'Invested / Principal Value (₹)' : 'Invested / Principal Value (optional)'}
         </label>
         <input
           id="investedValue"
@@ -245,7 +262,13 @@ export default function EntryForm({ mode, initial }: EntryFormProps) {
           inputMode="decimal"
           value={investedValue}
           onChange={(e) => setInvestedValue(e.target.value)}
+          required={isFixedDeposit}
         />
+        {isFixedDeposit && (
+          <p className="mt-1 text-xs text-gray-400">
+            Current value is tracked as the same amount until this FD matures.
+          </p>
+        )}
       </div>
 
       <div className="grid grid-cols-2 gap-3">

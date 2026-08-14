@@ -2,9 +2,18 @@
 
 import { useEffect, useState } from 'react';
 import { useParams, useRouter } from 'next/navigation';
+import {
+  LineChart,
+  Line,
+  XAxis,
+  YAxis,
+  Tooltip,
+  ResponsiveContainer,
+  CartesianGrid,
+} from 'recharts';
 import { apiGet, apiSend } from '@/lib/useClient';
 import { Coupon, Entry, PortfolioData } from '@/lib/types';
-import { formatDate, formatINR } from '@/lib/format';
+import { formatDate, formatINR, formatPct } from '@/lib/format';
 import EntryForm from '@/components/EntryForm';
 import Loading from '@/components/Loading';
 
@@ -30,6 +39,12 @@ export default function EditEntryPage() {
   const [showAddCoupon, setShowAddCoupon] = useState(false);
   const [newDueDate, setNewDueDate] = useState(todayISODate());
   const [newExpectedAmount, setNewExpectedAmount] = useState('');
+  const [editingId, setEditingId] = useState<string | null>(null);
+  const [editDueDate, setEditDueDate] = useState('');
+  const [editExpectedAmount, setEditExpectedAmount] = useState('');
+  const [editStatus, setEditStatus] = useState<'pending' | 'received'>('pending');
+  const [editReceivedDate, setEditReceivedDate] = useState(todayISODate());
+  const [editReceivedAmount, setEditReceivedAmount] = useState('');
 
   // Close & transfer UI state.
   const [showClose, setShowClose] = useState(false);
@@ -104,6 +119,46 @@ export default function EditEntryPage() {
     setReceivingId(null);
   }
 
+  function startEditCoupon(c: Coupon) {
+    setReceivingId(null);
+    setEditingId(c.id);
+    setEditDueDate(c.dueDate);
+    setEditExpectedAmount(c.expectedAmount !== undefined ? String(c.expectedAmount) : '');
+    setEditStatus(c.status);
+    setEditReceivedDate(c.receivedDate || todayISODate());
+    setEditReceivedAmount(c.receivedAmount !== undefined ? String(c.receivedAmount) : '');
+  }
+
+  async function confirmEditCoupon() {
+    if (!entry || !editingId) return;
+    const coupons: Coupon[] = (entry.coupons || []).map((c) => {
+      if (c.id !== editingId) return c;
+      const base: Coupon = {
+        ...c,
+        dueDate: editDueDate,
+        expectedAmount: editExpectedAmount !== '' ? parseFloat(editExpectedAmount) : undefined,
+        status: editStatus,
+      };
+      if (editStatus === 'received') {
+        base.receivedDate = editReceivedDate;
+        base.receivedAmount = editReceivedAmount !== '' ? parseFloat(editReceivedAmount) : undefined;
+      } else {
+        delete base.receivedDate;
+        delete base.receivedAmount;
+      }
+      return base;
+    });
+    await persistCoupons(coupons);
+    setEditingId(null);
+  }
+
+  async function handleDeleteCoupon(id: string) {
+    if (!entry) return;
+    if (!confirm('Delete this coupon entry? This cannot be undone.')) return;
+    const coupons = (entry.coupons || []).filter((c) => c.id !== id);
+    await persistCoupons(coupons);
+  }
+
   async function handleClose() {
     if (!entry) return;
     setCloseError(null);
@@ -146,9 +201,75 @@ export default function EditEntryPage() {
     .filter((c) => c.status === 'received' && typeof c.receivedAmount === 'number')
     .reduce((sum, c) => sum + (c.receivedAmount || 0), 0);
 
+  const history = [...(entry.valueHistory || [])].sort((a, b) => a.date.localeCompare(b.date));
+  const firstPoint = history[0];
+  const lastPoint = history[history.length - 1];
+  const growthAbs = history.length >= 2 ? lastPoint.currentValue - firstPoint.currentValue : null;
+  const growthPct =
+    history.length >= 2 && firstPoint.currentValue !== 0
+      ? ((lastPoint.currentValue - firstPoint.currentValue) / Math.abs(firstPoint.currentValue)) * 100
+      : null;
+  const chartData = history.map((p) => ({ date: formatDate(p.date), currentValue: p.currentValue }));
+
   return (
     <div className="space-y-6 pb-8">
       <h1 className="mb-4 text-lg font-bold">Edit Entry</h1>
+
+      {history.length > 0 && (
+        <section className="card">
+          <h2 className="mb-2 text-sm font-semibold text-gray-600">History</h2>
+
+          {history.length === 1 ? (
+            <p className="text-sm text-gray-500">
+              Tracking started {formatDate(firstPoint.date)} — edit this entry over time to build a trend.
+            </p>
+          ) : (
+            <p className="text-sm">
+              <span className={growthAbs !== null && growthAbs >= 0 ? 'font-semibold text-brand-700' : 'font-semibold text-red-600'}>
+                {growthAbs !== null && growthAbs >= 0 ? '▲' : '▼'} {formatINR(Math.abs(growthAbs ?? 0))}
+              </span>{' '}
+              <span className="text-gray-500">
+                ({formatPct(growthPct)}) since {formatDate(firstPoint.date)}
+              </span>
+            </p>
+          )}
+
+          {history.length >= 3 && (
+            <div className="mt-3 h-32 w-full">
+              <ResponsiveContainer width="100%" height="100%">
+                <LineChart data={chartData} margin={{ top: 5, right: 5, left: -20, bottom: 0 }}>
+                  <CartesianGrid strokeDasharray="3 3" vertical={false} />
+                  <XAxis dataKey="date" tick={{ fontSize: 10 }} />
+                  <YAxis
+                    tick={{ fontSize: 10 }}
+                    tickFormatter={(v) => `₹${(v / 100000).toFixed(0)}L`}
+                    width={40}
+                  />
+                  <Tooltip formatter={(v: number) => formatINR(v)} />
+                  <Line type="monotone" dataKey="currentValue" stroke="#128c69" strokeWidth={2} dot={{ r: 2 }} />
+                </LineChart>
+              </ResponsiveContainer>
+            </div>
+          )}
+
+          <ul className="mt-3 space-y-1.5 border-t border-gray-100 pt-2 text-sm">
+            {history
+              .slice()
+              .reverse()
+              .map((p) => (
+                <li key={p.date} className="flex items-center justify-between">
+                  <span className="text-gray-400">{formatDate(p.date)}</span>
+                  <span className="text-right">
+                    <span className="font-medium text-gray-900">{formatINR(p.currentValue)}</span>
+                    {p.investedValue !== undefined && (
+                      <span className="ml-2 text-xs text-gray-400">Invested {formatINR(p.investedValue)}</span>
+                    )}
+                  </span>
+                </li>
+              ))}
+          </ul>
+        </section>
+      )}
 
       {canClose && !isClosed && (
         <section className="card">
@@ -255,14 +376,127 @@ export default function EditEntryPage() {
                       </div>
                     </div>
 
-                    {c.status === 'pending' && receivingId !== c.id && (
-                      <button
-                        type="button"
-                        className="mt-2 text-xs font-semibold text-brand-700"
-                        onClick={() => startMarkReceived(c)}
-                      >
-                        Mark Received
-                      </button>
+                    {editingId !== c.id && (
+                      <div className="mt-2 flex gap-3">
+                        {c.status === 'pending' && receivingId !== c.id && (
+                          <button
+                            type="button"
+                            className="text-xs font-semibold text-brand-700"
+                            onClick={() => startMarkReceived(c)}
+                          >
+                            Mark Received
+                          </button>
+                        )}
+                        {receivingId !== c.id && (
+                          <button
+                            type="button"
+                            className="text-xs font-semibold text-gray-500"
+                            onClick={() => startEditCoupon(c)}
+                          >
+                            Edit
+                          </button>
+                        )}
+                        <button
+                          type="button"
+                          className="text-xs font-semibold text-red-600"
+                          onClick={() => handleDeleteCoupon(c.id)}
+                        >
+                          Delete
+                        </button>
+                      </div>
+                    )}
+
+                    {editingId === c.id && (
+                      <div className="mt-2 space-y-2 rounded-lg bg-gray-50 p-2">
+                        <div className="grid grid-cols-2 gap-2">
+                          <div>
+                            <label className="label" htmlFor={`editDueDate-${c.id}`}>
+                              Due Date
+                            </label>
+                            <input
+                              id={`editDueDate-${c.id}`}
+                              className="input"
+                              type="date"
+                              value={editDueDate}
+                              onChange={(e) => setEditDueDate(e.target.value)}
+                            />
+                          </div>
+                          <div>
+                            <label className="label" htmlFor={`editExpectedAmount-${c.id}`}>
+                              Expected Amount
+                            </label>
+                            <input
+                              id={`editExpectedAmount-${c.id}`}
+                              className="input"
+                              type="number"
+                              inputMode="decimal"
+                              value={editExpectedAmount}
+                              onChange={(e) => setEditExpectedAmount(e.target.value)}
+                            />
+                          </div>
+                        </div>
+                        <div>
+                          <label className="label" htmlFor={`editStatus-${c.id}`}>
+                            Status
+                          </label>
+                          <select
+                            id={`editStatus-${c.id}`}
+                            className="input"
+                            value={editStatus}
+                            onChange={(e) => setEditStatus(e.target.value as 'pending' | 'received')}
+                          >
+                            <option value="pending">Pending</option>
+                            <option value="received">Received</option>
+                          </select>
+                        </div>
+                        {editStatus === 'received' && (
+                          <div className="grid grid-cols-2 gap-2">
+                            <div>
+                              <label className="label" htmlFor={`editReceivedDate-${c.id}`}>
+                                Received Date
+                              </label>
+                              <input
+                                id={`editReceivedDate-${c.id}`}
+                                className="input"
+                                type="date"
+                                value={editReceivedDate}
+                                onChange={(e) => setEditReceivedDate(e.target.value)}
+                              />
+                            </div>
+                            <div>
+                              <label className="label" htmlFor={`editReceivedAmount-${c.id}`}>
+                                Received Amount
+                              </label>
+                              <input
+                                id={`editReceivedAmount-${c.id}`}
+                                className="input"
+                                type="number"
+                                inputMode="decimal"
+                                value={editReceivedAmount}
+                                onChange={(e) => setEditReceivedAmount(e.target.value)}
+                              />
+                            </div>
+                          </div>
+                        )}
+                        <div className="flex gap-2">
+                          <button
+                            type="button"
+                            disabled={couponBusy}
+                            onClick={confirmEditCoupon}
+                            className="btn-primary flex-1"
+                          >
+                            {couponBusy ? 'Saving...' : 'Save Changes'}
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => setEditingId(null)}
+                            disabled={couponBusy}
+                            className="flex-1 rounded-lg bg-gray-100 py-2 text-sm font-medium text-gray-600"
+                          >
+                            Cancel
+                          </button>
+                        </div>
+                      </div>
                     )}
 
                     {receivingId === c.id && (

@@ -2,10 +2,12 @@ import { readData, writeData } from './github';
 import {
   Coupon,
   Entry,
+  ManualSnapshot,
   Member,
   MEMBERS,
   PortfolioData,
   Snapshot,
+  SnapshotEntryDetail,
 } from './types';
 import { xirr } from './xirr';
 import { PRIMARY_BANK_INSTITUTION } from './constants';
@@ -62,6 +64,31 @@ function computeSnapshotFromEntries(entries: Entry[], date: string): Snapshot {
   };
 }
 
+/** Upserts a { date, currentValue, investedValue } point into an entry's
+ * valueHistory (does not mutate the input entry — returns a new Entry).
+ * One point per calendar day: if a point for `date` already exists it is
+ * overwritten in place, otherwise a new point is appended. This mirrors the
+ * upsert-per-day pattern used for the family-wide snapshot so multiple
+ * edits on the same day don't spam duplicate history rows, while every
+ * distinct day of editing accumulates a new point. */
+export function upsertValueHistoryPoint(
+  entry: Entry,
+  date: string,
+  currentValue: number,
+  investedValue?: number
+): Entry {
+  const history = [...(entry.valueHistory || [])];
+  const point = { date, currentValue, ...(investedValue !== undefined ? { investedValue } : {}) };
+  const idx = history.findIndex((p) => p.date === date);
+  if (idx >= 0) {
+    history[idx] = point;
+  } else {
+    history.push(point);
+  }
+  history.sort((a, b) => a.date.localeCompare(b.date));
+  return { ...entry, valueHistory: history };
+}
+
 /** Recomputes a snapshot for today from current entries and upserts it
  * into data.snapshots (one snapshot per date; overwrite if one exists). */
 export function upsertTodaySnapshot(data: PortfolioData): PortfolioData {
@@ -85,16 +112,16 @@ export async function getPortfolio(): Promise<PortfolioData> {
 export async function addEntry(input: Omit<Entry, 'id' | 'createdAt' | 'updatedAt'>): Promise<PortfolioData> {
   const data = await readData();
   const now = new Date().toISOString();
-  const entry: Entry = {
+  let entry: Entry = {
     ...input,
     id: generateId(),
     createdAt: now,
     updatedAt: now,
   };
+  entry = upsertValueHistoryPoint(entry, now.slice(0, 10), entry.currentValue, entry.investedValue);
   const next: PortfolioData = { ...data, entries: [...data.entries, entry] };
-  const withSnapshot = upsertTodaySnapshot(next);
-  await writeData(withSnapshot);
-  return withSnapshot;
+  await writeData(next);
+  return next;
 }
 
 export async function updateEntry(
@@ -106,26 +133,38 @@ export async function updateEntry(
   if (idx === -1) {
     throw new Error('Entry not found');
   }
-  const updatedEntry: Entry = {
-    ...data.entries[idx],
+  const existing = data.entries[idx];
+  let updatedEntry: Entry = {
+    ...existing,
     ...updates,
     updatedAt: new Date().toISOString(),
   };
+
+  const valueChanged =
+    (updates.currentValue !== undefined && updates.currentValue !== existing.currentValue) ||
+    (updates.investedValue !== undefined && updates.investedValue !== existing.investedValue);
+  if (valueChanged) {
+    updatedEntry = upsertValueHistoryPoint(
+      updatedEntry,
+      todayISODate(),
+      updatedEntry.currentValue,
+      updatedEntry.investedValue
+    );
+  }
+
   const entries = [...data.entries];
   entries[idx] = updatedEntry;
   const next: PortfolioData = { ...data, entries };
-  const withSnapshot = upsertTodaySnapshot(next);
-  await writeData(withSnapshot);
-  return withSnapshot;
+  await writeData(next);
+  return next;
 }
 
 export async function deleteEntry(id: string): Promise<PortfolioData> {
   const data = await readData();
   const entries = data.entries.filter((e) => e.id !== id);
   const next: PortfolioData = { ...data, entries };
-  const withSnapshot = upsertTodaySnapshot(next);
-  await writeData(withSnapshot);
-  return withSnapshot;
+  await writeData(next);
+  return next;
 }
 
 // ---------------- Coupons (Bond entries) ----------------
@@ -208,7 +247,7 @@ export function closeEntryAndTransferToBank(
     }
   }
 
-  const closedEntry: Entry = {
+  let closedEntry: Entry = {
     ...entry,
     status: 'closed',
     closedDate: finalDate,
@@ -216,6 +255,7 @@ export function closeEntryAndTransferToBank(
     updatedAt: finalDate,
     ...(computedXirr !== undefined ? { xirr: computedXirr } : {}),
   };
+  closedEntry = upsertValueHistoryPoint(closedEntry, finalDate, closedEntry.currentValue, closedEntry.investedValue);
   entries[idx] = closedEntry;
 
   // Find (or create) the member's primary bank account and credit it with
@@ -229,13 +269,19 @@ export function closeEntryAndTransferToBank(
   );
 
   if (bankIdx !== -1) {
-    entries[bankIdx] = {
-      ...entries[bankIdx],
-      currentValue: entries[bankIdx].currentValue + finalAmount,
-      updatedAt: finalDate,
-    };
+    const updatedBankValue = entries[bankIdx].currentValue + finalAmount;
+    entries[bankIdx] = upsertValueHistoryPoint(
+      {
+        ...entries[bankIdx],
+        currentValue: updatedBankValue,
+        updatedAt: finalDate,
+      },
+      finalDate,
+      updatedBankValue,
+      entries[bankIdx].investedValue
+    );
   } else {
-    const newBankEntry: Entry = {
+    let newBankEntry: Entry = {
       id: generateId(),
       member: entry.member,
       type: 'asset',
@@ -247,11 +293,60 @@ export function closeEntryAndTransferToBank(
       createdAt: finalDate,
       updatedAt: finalDate,
     };
+    newBankEntry = upsertValueHistoryPoint(newBankEntry, finalDate, finalAmount, undefined);
     entries.push(newBankEntry);
   }
 
-  const next: PortfolioData = { ...data, entries };
-  return upsertTodaySnapshot(next);
+  return { ...data, entries };
+}
+
+// ---------------- Manual snapshots ----------------
+
+/** Builds a fresh, numbered, timestamped snapshot from the portfolio's
+ * currently-active entries and appends it to `data.manualSnapshots`.
+ * `nextSnapshotSeq` always increments, even across deletions, so snapshot
+ * numbers are never reused. Multiple snapshots taken on the same day are
+ * kept distinctly — every call appends a new entry, there is no
+ * upsert-per-day behavior here (unlike the old automatic mechanism). */
+export function takeSnapshot(data: PortfolioData): PortfolioData {
+  const activeEntries = getActiveEntries(data.entries);
+  const base = computeSnapshotFromEntries(data.entries, todayISODate());
+
+  const entries: SnapshotEntryDetail[] = activeEntries.map((e) => ({
+    id: e.id,
+    member: e.member,
+    type: e.type,
+    category: e.category,
+    name: e.name,
+    currentValue: e.currentValue,
+    ...(e.investedValue !== undefined ? { investedValue: e.investedValue } : {}),
+  }));
+
+  const snapshot: ManualSnapshot = {
+    seq: data.nextSnapshotSeq,
+    takenAt: new Date().toISOString(),
+    totalAssets: base.totalAssets,
+    totalLiabilities: base.totalLiabilities,
+    netWorth: base.netWorth,
+    byMember: base.byMember,
+    byCategory: base.byCategory,
+    entries,
+  };
+
+  return {
+    ...data,
+    manualSnapshots: [...data.manualSnapshots, snapshot],
+    nextSnapshotSeq: data.nextSnapshotSeq + 1,
+  };
+}
+
+/** Removes the manual snapshot with the given `seq`. Does NOT change
+ * `nextSnapshotSeq` — numbers are never reused/renumbered. */
+export function deleteSnapshot(data: PortfolioData, seq: number): PortfolioData {
+  return {
+    ...data,
+    manualSnapshots: data.manualSnapshots.filter((s) => s.seq !== seq),
+  };
 }
 
 // ---------------- Insights ----------------
@@ -290,47 +385,18 @@ export interface Insights {
   snapshots: Snapshot[];
 }
 
-function addMonths(date: Date, months: number): Date {
-  const d = new Date(date);
-  d.setMonth(d.getMonth() + months);
-  return d;
-}
-
-/** Finds the snapshot whose date is closest to (today - months) while being
- * on or before today. */
-function findSnapshotNearMonthsAgo(
-  snapshots: Snapshot[],
-  months: number,
-  today: Date
-): Snapshot | null {
-  const target = addMonths(today, -months);
-  const eligible = snapshots.filter((s) => new Date(s.date) <= today);
-  if (eligible.length === 0) return null;
-
-  let best: Snapshot | null = null;
-  let bestDiff = Infinity;
-  for (const s of eligible) {
-    const diff = Math.abs(new Date(s.date).getTime() - target.getTime());
-    if (diff < bestDiff) {
-      bestDiff = diff;
-      best = s;
-    }
-  }
-  return best;
-}
-
 function pctChange(from: number, to: number): number | null {
   if (from === 0) return null;
   return ((to - from) / Math.abs(from)) * 100;
 }
 
 export function computeInsights(data: PortfolioData): Insights {
-  const today = new Date();
   // Closed entries (matured FDs/Bonds moved to a bank account, etc.) are
   // excluded from all live totals/insights but remain in data.entries for
   // historical record.
   const entries = getActiveEntries(data.entries);
   const snapshots = [...data.snapshots].sort((a, b) => a.date.localeCompare(b.date));
+  const manualSnapshots = [...(data.manualSnapshots || [])].sort((a, b) => a.seq - b.seq);
 
   let totalAssets = 0;
   let totalLiabilities = 0;
@@ -374,38 +440,52 @@ export function computeInsights(data: PortfolioData): Insights {
     pct: netWorth !== 0 ? (byMember[member] / netWorth) * 100 : 0,
   }));
 
-  const comparisons: TrendComparison[] = [1, 3].map((months) => {
-    const snap = findSnapshotNearMonthsAgo(snapshots, months, today);
-    if (!snap) {
-      return {
-        label: `${months} month${months > 1 ? 's' : ''} ago`,
+  // Single "vs previous snapshot" comparison, replacing the old "vs 1
+  // month ago / vs 3 months ago" pair that was derived from the automatic
+  // daily-snapshot array. Needs at least 2 manual snapshots to compare.
+  let comparisons: TrendComparison[];
+  if (manualSnapshots.length >= 2) {
+    const latest = manualSnapshots[manualSnapshots.length - 1];
+    const previous = manualSnapshots[manualSnapshots.length - 2];
+    const changeAbs = latest.netWorth - previous.netWorth;
+    const changePct = pctChange(previous.netWorth, latest.netWorth);
+    comparisons = [
+      {
+        label: `vs Snapshot #${previous.seq}`,
+        snapshotDate: previous.takenAt,
+        netWorth: previous.netWorth,
+        changeAbs,
+        changePct,
+      },
+    ];
+  } else {
+    comparisons = [
+      {
+        label: 'vs previous snapshot',
         snapshotDate: null,
         netWorth: null,
         changeAbs: null,
         changePct: null,
-      };
-    }
-    const changeAbs = netWorth - snap.netWorth;
-    const changePct = pctChange(snap.netWorth, netWorth);
-    return {
-      label: `${months} month${months > 1 ? 's' : ''} ago`,
-      snapshotDate: snap.date,
-      netWorth: snap.netWorth,
-      changeAbs,
-      changePct,
-    };
-  });
+      },
+    ];
+  }
 
-  // Top movers: compare current entry values vs. the previous snapshot's
-  // category+member composition is not entry-level, so we approximate by
-  // comparing against the entry values recorded implicitly at the time of
-  // the previous snapshot using createdAt/updatedAt heuristics not available.
-  // Instead, we surface movers based on entries updated most recently with
-  // the largest absolute change vs their invested value (best available
-  // proxy for "movement") when no entry-level history exists.
+  // Top movers: when an entry has at least 2 recorded valueHistory points,
+  // use real period-over-period movement — the previous history point vs.
+  // the entry's current value. This reflects actual revaluations captured
+  // over time (the primary case being Mutual Fund/Stocks edited in place).
+  // Entries with fewer than 2 history points fall back to the old proxy of
+  // comparing investedValue vs. currentValue (best available signal before
+  // any real history has accumulated).
   const movers: Mover[] = entries
     .map((e) => {
-      const previousValue = e.investedValue ?? e.currentValue;
+      const history = e.valueHistory || [];
+      let previousValue: number;
+      if (history.length >= 2) {
+        previousValue = history[history.length - 2].currentValue;
+      } else {
+        previousValue = e.investedValue ?? e.currentValue;
+      }
       const changeAbs = e.currentValue - previousValue;
       return {
         id: e.id,
@@ -426,32 +506,31 @@ export function computeInsights(data: PortfolioData): Insights {
 
   const facts: string[] = [];
 
-  // Category trend facts (3 months) using snapshot byCategory data.
-  const snap3 = findSnapshotNearMonthsAgo(snapshots, 3, today);
-  if (snap3) {
+  // Category-level facts vs the previous manual snapshot (replaces the old
+  // 3-month / 1-month category facts that were derived from the automatic
+  // daily-snapshot array).
+  if (manualSnapshots.length >= 2) {
+    const previousSnap = manualSnapshots[manualSnapshots.length - 2];
+
     for (const cat of byCategoryAssets) {
-      const prevVal = snap3.byCategory[cat.category];
+      const prevVal = previousSnap.byCategory[cat.category];
       if (prevVal && prevVal > 0) {
         const change = pctChange(prevVal, cat.value);
         if (change !== null && Math.abs(change) >= 1) {
           facts.push(
-            `${cat.category} is ${change >= 0 ? 'up' : 'down'} ${Math.abs(change).toFixed(1)}% over 3 months.`
+            `${cat.category} is ${change >= 0 ? 'up' : 'down'} ${Math.abs(change).toFixed(1)}% since your last snapshot.`
           );
         }
       }
     }
-  }
 
-  // Month-over-month liability facts.
-  const snap1 = findSnapshotNearMonthsAgo(snapshots, 1, today);
-  if (snap1) {
     for (const catLiab of byCategoryLiabilities) {
-      const prevVal = snap1.byCategory[catLiab.category];
+      const prevVal = previousSnap.byCategory[catLiab.category];
       if (prevVal !== undefined) {
         const diff = prevVal - catLiab.value;
         if (Math.abs(diff) >= 1000) {
           facts.push(
-            `${catLiab.category} ${diff > 0 ? 'reduced' : 'increased'} by ₹${Math.abs(diff).toLocaleString('en-IN')} this month.`
+            `${catLiab.category} ${diff > 0 ? 'reduced' : 'increased'} by ₹${Math.abs(diff).toLocaleString('en-IN')} since your last snapshot.`
           );
         }
       }
@@ -479,13 +558,13 @@ export function computeInsights(data: PortfolioData): Insights {
     facts.push(`The family's debt-to-asset ratio is ${(debtToAssetRatio * 100).toFixed(1)}%.`);
   }
 
-  // Net worth trend fact.
-  const oneMoComparison = comparisons.find((c) => c.label.startsWith('1 month'));
-  if (oneMoComparison && oneMoComparison.changeAbs !== null) {
+  // Net worth trend fact (vs previous manual snapshot).
+  const netWorthComparison = comparisons[0];
+  if (netWorthComparison && netWorthComparison.changeAbs !== null) {
     facts.push(
-      `Family net worth is ${oneMoComparison.changeAbs >= 0 ? 'up' : 'down'} ₹${Math.abs(
-        oneMoComparison.changeAbs
-      ).toLocaleString('en-IN')} (${oneMoComparison.changePct !== null ? Math.abs(oneMoComparison.changePct).toFixed(1) : '—'}%) vs. 1 month ago.`
+      `Family net worth is ${netWorthComparison.changeAbs >= 0 ? 'up' : 'down'} ₹${Math.abs(
+        netWorthComparison.changeAbs
+      ).toLocaleString('en-IN')} (${netWorthComparison.changePct !== null ? Math.abs(netWorthComparison.changePct).toFixed(1) : '—'}%) vs your last snapshot.`
     );
   }
 

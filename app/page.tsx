@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { apiGet } from '@/lib/useClient';
+import { apiGet, apiSend } from '@/lib/useClient';
 import { formatINR } from '@/lib/format';
 import { Insights } from '@/lib/portfolio';
 import { PortfolioData, MEMBERS, Member } from '@/lib/types';
@@ -20,15 +20,36 @@ export default function DashboardPage() {
   const [data, setData] = useState<PortfolioData | null>(null);
   const [insights, setInsights] = useState<Insights | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [snapshotBusy, setSnapshotBusy] = useState(false);
+  const [snapshotMessage, setSnapshotMessage] = useState<string | null>(null);
 
-  useEffect(() => {
-    apiGet<{ data: PortfolioData; insights: Insights }>('/api/data')
+  function refetch() {
+    return apiGet<{ data: PortfolioData; insights: Insights }>('/api/data')
       .then((res) => {
         setData(res.data);
         setInsights(res.insights);
       })
       .catch((err) => setError(err.message));
+  }
+
+  useEffect(() => {
+    refetch();
   }, []);
+
+  async function handleTakeSnapshot() {
+    setSnapshotBusy(true);
+    setSnapshotMessage(null);
+    try {
+      await apiSend('/api/snapshots', 'POST');
+      await refetch();
+      setSnapshotMessage('Snapshot taken!');
+      setTimeout(() => setSnapshotMessage(null), 3000);
+    } catch (err) {
+      setError((err as Error).message);
+    } finally {
+      setSnapshotBusy(false);
+    }
+  }
 
   if (error) return <p className="py-10 text-center text-red-600">{error}</p>;
   if (!data || !insights) return <Loading />;
@@ -57,7 +78,7 @@ export default function DashboardPage() {
 
       <section className="flex gap-3">
         {insights.comparisons.map((c) => (
-          <TrendChip key={c.label} label={`vs. ${c.label}`} changeAbs={c.changeAbs} changePct={c.changePct} />
+          <TrendChip key={c.label} label={c.label} changeAbs={c.changeAbs} changePct={c.changePct} />
         ))}
       </section>
 
@@ -83,8 +104,19 @@ export default function DashboardPage() {
 
       {insights.facts.length > 0 && (
         <section className="card">
-          <h2 className="mb-2 text-sm font-semibold text-gray-600">Highlights</h2>
-          <ul className="space-y-1.5 text-sm text-gray-700">
+          <div className="flex items-center justify-between gap-2">
+            <h2 className="text-sm font-semibold text-gray-600">Highlights</h2>
+            <button
+              type="button"
+              onClick={handleTakeSnapshot}
+              disabled={snapshotBusy}
+              className="btn-secondary px-3 py-1.5 text-xs"
+            >
+              📸 Take Snapshot
+            </button>
+          </div>
+          {snapshotMessage && <p className="mt-2 text-xs font-medium text-brand-700">{snapshotMessage}</p>}
+          <ul className="mt-2 space-y-1.5 text-sm text-gray-700">
             {insights.facts.slice(0, 4).map((fact, i) => (
               <li key={i} className="flex gap-2">
                 <span>•</span>
