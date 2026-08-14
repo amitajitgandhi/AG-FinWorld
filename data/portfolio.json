@@ -1252,7 +1252,7 @@
       "member": "Rashmi",
       "type": "asset",
       "category": "Bond",
-      "name": "GRIP Bond — INE0BUS07BN6",
+      "name": "Indel — INE0BUS07BN6",
       "institution": "GRIP",
       "currentValue": 49191.56,
       "investedValue": 49191.56,
@@ -1261,7 +1261,7 @@
       "maturityAmount": 50467.1,
       "notes": "ISIN INE0BUS07BN6, 5 units. Invested date is ESTIMATED (~1 month before first coupon) — please confirm actual purchase date. Total expected pre-tax return over full term: ₹57805.2.",
       "createdAt": "2026-08-15T00:00:00.000Z",
-      "updatedAt": "2026-08-15T00:00:00.000Z",
+      "updatedAt": "2026-08-14T22:21:03.713Z",
       "status": "active",
       "valueHistory": [
         {
