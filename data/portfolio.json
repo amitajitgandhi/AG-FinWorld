@@ -769,7 +769,7 @@
       "member": "Amit",
       "type": "asset",
       "category": "Bond",
-      "name": "GRIP Bond — INE1PUH15019",
+      "name": "Upmoney Sage — INE1PUH15019",
       "institution": "GRIP",
       "currentValue": 76453.63,
       "investedValue": 76453.63,
@@ -778,7 +778,7 @@
       "maturityAmount": 2990.25,
       "notes": "ISIN INE1PUH15019, 1 units. Invested date is ESTIMATED (~1 month before first coupon) — not stated in the GRIP returns report, please confirm actual purchase date. Total expected pre-tax return over full term: ₹80772.44.",
       "createdAt": "2026-08-15T00:00:00.000Z",
-      "updatedAt": "2026-08-15T00:00:00.000Z",
+      "updatedAt": "2026-08-14T22:14:52.505Z",
       "status": "active",
       "valueHistory": [
         {
