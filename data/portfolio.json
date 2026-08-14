@@ -101,19 +101,6 @@
       "investedValue": 356934
     },
     {
-      "id": "e9",
-      "member": "Amit",
-      "type": "asset",
-      "category": "Bond",
-      "name": "GRIP Bond",
-      "institution": "GRIP",
-      "currentValue": 532086.5,
-      "investedValue": 483715,
-      "createdAt": "2026-08-13T00:00:00.000Z",
-      "updatedAt": "2026-08-13T00:00:00.000Z",
-      "status": "active"
-    },
-    {
       "id": "e10",
       "member": "Rashmi",
       "type": "asset",
@@ -401,11 +388,11 @@
     },
     {
       "date": "2026-08-14",
-      "totalAssets": 10496640.5,
+      "totalAssets": 9964554,
       "totalLiabilities": 1899211,
-      "netWorth": 8597429.5,
+      "netWorth": 8065343,
       "byMember": {
-        "Amit": 5093949.5,
+        "Amit": 4561863,
         "Rashmi": 1674715,
         "Ajit": 1363714,
         "Suvarna": 465051
@@ -417,7 +404,7 @@
         "Bank Account": 619739,
         "PPF/EPF": 2489382,
         "Other": 505348,
-        "Bond": 912136.5,
+        "Bond": 380050,
         "Fixed Deposit": 2113365
       }
     }
