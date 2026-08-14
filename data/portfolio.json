@@ -1150,7 +1150,7 @@
       "member": "Rashmi",
       "type": "asset",
       "category": "Bond",
-      "name": "GRIP Bond — INE2V4Q15027",
+      "name": "LoanX MoneyView — INE2V4Q15027",
       "institution": "GRIP",
       "currentValue": 196280.4,
       "investedValue": 196280.4,
@@ -1159,7 +1159,7 @@
       "maturityAmount": 27800,
       "notes": "ISIN INE2V4Q15027, 200000 units. Invested date is ESTIMATED (~1 month before first coupon) — please confirm actual purchase date. Total expected pre-tax return over full term: ₹213340.0.",
       "createdAt": "2026-08-15T00:00:00.000Z",
-      "updatedAt": "2026-08-15T00:00:00.000Z",
+      "updatedAt": "2026-08-14T22:21:43.121Z",
       "status": "active",
       "valueHistory": [
         {
