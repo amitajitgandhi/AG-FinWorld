@@ -1155,7 +1155,7 @@
       "investedValue": 196280.4,
       "investedDate": "2026-05-21",
       "maturityDate": "2027-05-20",
-      "maturityAmount": 27800.0,
+      "maturityAmount": 27800,
       "notes": "ISIN INE2V4Q15027, 200000 units. Invested date is ESTIMATED (~1 month before first coupon) — please confirm actual purchase date. Total expected pre-tax return over full term: ₹213340.0.",
       "createdAt": "2026-08-15T00:00:00.000Z",
       "updatedAt": "2026-08-15T00:00:00.000Z",
@@ -1171,77 +1171,77 @@
         {
           "id": "e42-c1",
           "dueDate": "2026-06-20",
-          "expectedAmount": 1860.0,
+          "expectedAmount": 1860,
           "status": "received",
           "receivedDate": "2026-06-20",
-          "receivedAmount": 1860.0
+          "receivedAmount": 1860
         },
         {
           "id": "e42-c2",
           "dueDate": "2026-07-20",
-          "expectedAmount": 1280.0,
+          "expectedAmount": 1280,
           "status": "received",
           "receivedDate": "2026-07-20",
-          "receivedAmount": 1280.0
+          "receivedAmount": 1280
         },
         {
           "id": "e42-c3",
           "dueDate": "2026-08-20",
-          "expectedAmount": 1320.0,
+          "expectedAmount": 1320,
           "status": "pending"
         },
         {
           "id": "e42-c4",
           "dueDate": "2026-09-20",
-          "expectedAmount": 1320.0,
+          "expectedAmount": 1320,
           "status": "pending"
         },
         {
           "id": "e42-c5",
           "dueDate": "2026-10-20",
-          "expectedAmount": 1280.0,
+          "expectedAmount": 1280,
           "status": "pending"
         },
         {
           "id": "e42-c6",
           "dueDate": "2026-11-20",
-          "expectedAmount": 1320.0,
+          "expectedAmount": 1320,
           "status": "pending"
         },
         {
           "id": "e42-c7",
           "dueDate": "2026-12-20",
-          "expectedAmount": 1280.0,
+          "expectedAmount": 1280,
           "status": "pending"
         },
         {
           "id": "e42-c8",
           "dueDate": "2027-01-20",
-          "expectedAmount": 43960.0,
+          "expectedAmount": 43960,
           "status": "pending"
         },
         {
           "id": "e42-c9",
           "dueDate": "2027-02-20",
-          "expectedAmount": 43960.0,
+          "expectedAmount": 43960,
           "status": "pending"
         },
         {
           "id": "e42-c10",
           "dueDate": "2027-03-20",
-          "expectedAmount": 44000.0,
+          "expectedAmount": 44000,
           "status": "pending"
         },
         {
           "id": "e42-c11",
           "dueDate": "2027-04-20",
-          "expectedAmount": 43960.0,
+          "expectedAmount": 43960,
           "status": "pending"
         },
         {
           "id": "e42-c12",
           "dueDate": "2027-05-20",
-          "expectedAmount": 27800.0,
+          "expectedAmount": 27800,
           "status": "pending"
         }
       ]
@@ -1618,6 +1618,19 @@
       "id": "e_1786742489534_4adqmyq",
       "createdAt": "2026-08-14T21:21:29.534Z",
       "updatedAt": "2026-08-14T21:21:29.534Z"
+    },
+    {
+      "member": "Amit",
+      "type": "asset",
+      "category": "Stocks",
+      "name": "NICE",
+      "institution": "Morgan Stanley",
+      "currentValue": 130302,
+      "investedValue": 130302,
+      "status": "active",
+      "id": "e_1786745981428_esz70dh",
+      "createdAt": "2026-08-14T22:19:41.428Z",
+      "updatedAt": "2026-08-14T22:19:41.428Z"
     }
   ],
   "snapshots": [
@@ -1645,23 +1658,23 @@
     },
     {
       "date": "2026-08-14",
-      "totalAssets": 10448269.219999999,
+      "totalAssets": 10493674.37,
       "totalLiabilities": 1899211,
-      "netWorth": 8549058.219999999,
+      "netWorth": 8594463.37,
       "byMember": {
-        "Amit": 5045578.219999999,
-        "Rashmi": 1674715,
+        "Amit": 5175880.219999999,
+        "Rashmi": 1589818.15,
         "Ajit": 1363714,
         "Suvarna": 465051
       },
       "byCategory": {
         "Mutual Fund": 3659596,
-        "Stocks": 197074,
+        "Stocks": 327376,
         "Personal Loan": 1899211,
         "Bank Account": 619739,
         "PPF/EPF": 2489382,
         "Other": 505348,
-        "Bond": 863765.22,
+        "Bond": 778868.3699999999,
         "Fixed Deposit": 2113365
       }
     }
