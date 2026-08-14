@@ -46,9 +46,9 @@
       "category": "Bank Account",
       "name": "Savings Account",
       "institution": "HDFC Bank",
-      "currentValue": 413850,
+      "currentValue": 428376,
       "createdAt": "2026-08-13T00:00:00.000Z",
-      "updatedAt": "2026-08-14T22:00:16.025Z",
+      "updatedAt": "2026-08-14T22:02:24.285Z",
       "status": "active"
     },
     {
@@ -401,11 +401,11 @@
     },
     {
       "date": "2026-08-14",
-      "totalAssets": 10482114.5,
+      "totalAssets": 10496640.5,
       "totalLiabilities": 1899211,
-      "netWorth": 8582903.5,
+      "netWorth": 8597429.5,
       "byMember": {
-        "Amit": 5079423.5,
+        "Amit": 5093949.5,
         "Rashmi": 1674715,
         "Ajit": 1363714,
         "Suvarna": 465051
@@ -414,7 +414,7 @@
         "Mutual Fund": 3659596,
         "Stocks": 197074,
         "Personal Loan": 1899211,
-        "Bank Account": 605213,
+        "Bank Account": 619739,
         "PPF/EPF": 2489382,
         "Other": 505348,
         "Bond": 912136.5,
