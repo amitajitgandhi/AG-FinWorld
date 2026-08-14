@@ -101,6 +101,800 @@
       "investedValue": 356934
     },
     {
+      "id": "e35",
+      "member": "Amit",
+      "type": "asset",
+      "category": "Bond",
+      "name": "GRIP Bond — INE0BUS07BN6",
+      "institution": "GRIP",
+      "currentValue": 97826.14,
+      "investedValue": 97826.14,
+      "investedDate": "2025-05-19",
+      "maturityDate": "2026-08-18",
+      "maturityAmount": 100934.2,
+      "notes": "ISIN INE0BUS07BN6, 10 units. Invested date is ESTIMATED (~1 month before first coupon) — not stated in the GRIP returns report, please confirm actual purchase date. Total expected pre-tax return over full term: ₹113772.1.",
+      "createdAt": "2026-08-15T00:00:00.000Z",
+      "updatedAt": "2026-08-15T00:00:00.000Z",
+      "status": "active",
+      "valueHistory": [
+        {
+          "date": "2026-08-15",
+          "currentValue": 97826.14,
+          "investedValue": 97826.14
+        }
+      ],
+      "coupons": [
+        {
+          "id": "e35-c1",
+          "dueDate": "2025-06-18",
+          "expectedAmount": 934.2,
+          "status": "received",
+          "receivedDate": "2025-06-18",
+          "receivedAmount": 934.2
+        },
+        {
+          "id": "e35-c2",
+          "dueDate": "2025-07-18",
+          "expectedAmount": 904.1,
+          "status": "received",
+          "receivedDate": "2025-07-18",
+          "receivedAmount": 904.1
+        },
+        {
+          "id": "e35-c3",
+          "dueDate": "2025-08-18",
+          "expectedAmount": 934.2,
+          "status": "received",
+          "receivedDate": "2025-08-18",
+          "receivedAmount": 934.2
+        },
+        {
+          "id": "e35-c4",
+          "dueDate": "2025-09-18",
+          "expectedAmount": 934.2,
+          "status": "received",
+          "receivedDate": "2025-09-18",
+          "receivedAmount": 934.2
+        },
+        {
+          "id": "e35-c5",
+          "dueDate": "2025-10-18",
+          "expectedAmount": 904.1,
+          "status": "received",
+          "receivedDate": "2025-10-18",
+          "receivedAmount": 904.1
+        },
+        {
+          "id": "e35-c6",
+          "dueDate": "2025-11-18",
+          "expectedAmount": 934.2,
+          "status": "received",
+          "receivedDate": "2025-11-18",
+          "receivedAmount": 934.2
+        },
+        {
+          "id": "e35-c7",
+          "dueDate": "2025-12-18",
+          "expectedAmount": 904.1,
+          "status": "received",
+          "receivedDate": "2025-12-18",
+          "receivedAmount": 904.1
+        },
+        {
+          "id": "e35-c8",
+          "dueDate": "2026-01-18",
+          "expectedAmount": 934.2,
+          "status": "received",
+          "receivedDate": "2026-01-18",
+          "receivedAmount": 934.2
+        },
+        {
+          "id": "e35-c9",
+          "dueDate": "2026-02-18",
+          "expectedAmount": 934.2,
+          "status": "received",
+          "receivedDate": "2026-02-18",
+          "receivedAmount": 934.2
+        },
+        {
+          "id": "e35-c10",
+          "dueDate": "2026-03-18",
+          "expectedAmount": 843.8,
+          "status": "received",
+          "receivedDate": "2026-03-18",
+          "receivedAmount": 843.8
+        },
+        {
+          "id": "e35-c11",
+          "dueDate": "2026-04-18",
+          "expectedAmount": 934.2,
+          "status": "received",
+          "receivedDate": "2026-04-18",
+          "receivedAmount": 934.2
+        },
+        {
+          "id": "e35-c12",
+          "dueDate": "2026-05-18",
+          "expectedAmount": 904.1,
+          "status": "received",
+          "receivedDate": "2026-05-18",
+          "receivedAmount": 904.1
+        },
+        {
+          "id": "e35-c13",
+          "dueDate": "2026-06-18",
+          "expectedAmount": 934.2,
+          "status": "received",
+          "receivedDate": "2026-06-18",
+          "receivedAmount": 934.2
+        },
+        {
+          "id": "e35-c14",
+          "dueDate": "2026-07-18",
+          "expectedAmount": 904.1,
+          "status": "received",
+          "receivedDate": "2026-07-18",
+          "receivedAmount": 904.1
+        },
+        {
+          "id": "e35-c15",
+          "dueDate": "2026-08-18",
+          "expectedAmount": 100934.2,
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "id": "e36",
+      "member": "Amit",
+      "type": "asset",
+      "category": "Bond",
+      "name": "GRIP Bond — INE583D07521",
+      "institution": "GRIP",
+      "currentValue": 9969.27,
+      "investedValue": 9969.27,
+      "investedDate": "2025-03-25",
+      "maturityDate": "2026-10-24",
+      "maturityAmount": 10084.2,
+      "notes": "ISIN INE583D07521, 10 units. Invested date is ESTIMATED (~1 month before first coupon) — not stated in the GRIP returns report, please confirm actual purchase date. Total expected pre-tax return over full term: ₹11626.1.",
+      "createdAt": "2026-08-15T00:00:00.000Z",
+      "updatedAt": "2026-08-15T00:00:00.000Z",
+      "status": "active",
+      "valueHistory": [
+        {
+          "date": "2026-08-15",
+          "currentValue": 9969.27,
+          "investedValue": 9969.27
+        }
+      ],
+      "coupons": [
+        {
+          "id": "e36-c1",
+          "dueDate": "2025-04-24",
+          "expectedAmount": 87.1,
+          "status": "received",
+          "receivedDate": "2025-04-24",
+          "receivedAmount": 87.1
+        },
+        {
+          "id": "e36-c2",
+          "dueDate": "2025-05-24",
+          "expectedAmount": 84.2,
+          "status": "received",
+          "receivedDate": "2025-05-24",
+          "receivedAmount": 84.2
+        },
+        {
+          "id": "e36-c3",
+          "dueDate": "2025-06-24",
+          "expectedAmount": 87.1,
+          "status": "received",
+          "receivedDate": "2025-06-24",
+          "receivedAmount": 87.1
+        },
+        {
+          "id": "e36-c4",
+          "dueDate": "2025-07-24",
+          "expectedAmount": 84.2,
+          "status": "received",
+          "receivedDate": "2025-07-24",
+          "receivedAmount": 84.2
+        },
+        {
+          "id": "e36-c5",
+          "dueDate": "2025-08-24",
+          "expectedAmount": 87.1,
+          "status": "received",
+          "receivedDate": "2025-08-24",
+          "receivedAmount": 87.1
+        },
+        {
+          "id": "e36-c6",
+          "dueDate": "2025-09-24",
+          "expectedAmount": 87.1,
+          "status": "received",
+          "receivedDate": "2025-09-24",
+          "receivedAmount": 87.1
+        },
+        {
+          "id": "e36-c7",
+          "dueDate": "2025-10-24",
+          "expectedAmount": 84.2,
+          "status": "received",
+          "receivedDate": "2025-10-24",
+          "receivedAmount": 84.2
+        },
+        {
+          "id": "e36-c8",
+          "dueDate": "2025-11-24",
+          "expectedAmount": 87.1,
+          "status": "received",
+          "receivedDate": "2025-11-24",
+          "receivedAmount": 87.1
+        },
+        {
+          "id": "e36-c9",
+          "dueDate": "2025-12-24",
+          "expectedAmount": 84.2,
+          "status": "received",
+          "receivedDate": "2025-12-24",
+          "receivedAmount": 84.2
+        },
+        {
+          "id": "e36-c10",
+          "dueDate": "2026-01-24",
+          "expectedAmount": 87.1,
+          "status": "received",
+          "receivedDate": "2026-01-24",
+          "receivedAmount": 87.1
+        },
+        {
+          "id": "e36-c11",
+          "dueDate": "2026-02-24",
+          "expectedAmount": 87.1,
+          "status": "received",
+          "receivedDate": "2026-02-24",
+          "receivedAmount": 87.1
+        },
+        {
+          "id": "e36-c12",
+          "dueDate": "2026-03-24",
+          "expectedAmount": 78.6,
+          "status": "received",
+          "receivedDate": "2026-03-24",
+          "receivedAmount": 78.6
+        },
+        {
+          "id": "e36-c13",
+          "dueDate": "2026-04-24",
+          "expectedAmount": 87.1,
+          "status": "received",
+          "receivedDate": "2026-04-24",
+          "receivedAmount": 87.1
+        },
+        {
+          "id": "e36-c14",
+          "dueDate": "2026-05-24",
+          "expectedAmount": 84.2,
+          "status": "received",
+          "receivedDate": "2026-05-24",
+          "receivedAmount": 84.2
+        },
+        {
+          "id": "e36-c15",
+          "dueDate": "2026-06-24",
+          "expectedAmount": 87.1,
+          "status": "received",
+          "receivedDate": "2026-06-24",
+          "receivedAmount": 87.1
+        },
+        {
+          "id": "e36-c16",
+          "dueDate": "2026-07-24",
+          "expectedAmount": 84.2,
+          "status": "received",
+          "receivedDate": "2026-07-24",
+          "receivedAmount": 84.2
+        },
+        {
+          "id": "e36-c17",
+          "dueDate": "2026-08-24",
+          "expectedAmount": 87.1,
+          "status": "pending"
+        },
+        {
+          "id": "e36-c18",
+          "dueDate": "2026-09-24",
+          "expectedAmount": 87.1,
+          "status": "pending"
+        },
+        {
+          "id": "e36-c19",
+          "dueDate": "2026-10-24",
+          "expectedAmount": 10084.2,
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "id": "e37",
+      "member": "Amit",
+      "type": "asset",
+      "category": "Bond",
+      "name": "GRIP Bond — INE2V4Q15027",
+      "institution": "GRIP",
+      "currentValue": 98490.7,
+      "investedValue": 98490.7,
+      "investedDate": "2026-06-20",
+      "maturityDate": "2027-05-20",
+      "maturityAmount": 13900.0,
+      "notes": "ISIN INE2V4Q15027, 100000 units. Invested date is ESTIMATED (~1 month before first coupon) — not stated in the GRIP returns report, please confirm actual purchase date. Total expected pre-tax return over full term: ₹105740.0.",
+      "createdAt": "2026-08-15T00:00:00.000Z",
+      "updatedAt": "2026-08-15T00:00:00.000Z",
+      "status": "active",
+      "valueHistory": [
+        {
+          "date": "2026-08-15",
+          "currentValue": 98490.7,
+          "investedValue": 98490.7
+        }
+      ],
+      "coupons": [
+        {
+          "id": "e37-c1",
+          "dueDate": "2026-07-20",
+          "expectedAmount": 640.0,
+          "status": "received",
+          "receivedDate": "2026-07-20",
+          "receivedAmount": 640.0
+        },
+        {
+          "id": "e37-c2",
+          "dueDate": "2026-08-20",
+          "expectedAmount": 660.0,
+          "status": "pending"
+        },
+        {
+          "id": "e37-c3",
+          "dueDate": "2026-09-20",
+          "expectedAmount": 660.0,
+          "status": "pending"
+        },
+        {
+          "id": "e37-c4",
+          "dueDate": "2026-10-20",
+          "expectedAmount": 640.0,
+          "status": "pending"
+        },
+        {
+          "id": "e37-c5",
+          "dueDate": "2026-11-20",
+          "expectedAmount": 660.0,
+          "status": "pending"
+        },
+        {
+          "id": "e37-c6",
+          "dueDate": "2026-12-20",
+          "expectedAmount": 640.0,
+          "status": "pending"
+        },
+        {
+          "id": "e37-c7",
+          "dueDate": "2027-01-20",
+          "expectedAmount": 21980.0,
+          "status": "pending"
+        },
+        {
+          "id": "e37-c8",
+          "dueDate": "2027-02-20",
+          "expectedAmount": 21980.0,
+          "status": "pending"
+        },
+        {
+          "id": "e37-c9",
+          "dueDate": "2027-03-20",
+          "expectedAmount": 22000.0,
+          "status": "pending"
+        },
+        {
+          "id": "e37-c10",
+          "dueDate": "2027-04-20",
+          "expectedAmount": 21980.0,
+          "status": "pending"
+        },
+        {
+          "id": "e37-c11",
+          "dueDate": "2027-05-20",
+          "expectedAmount": 13900.0,
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "id": "e38",
+      "member": "Amit",
+      "type": "asset",
+      "category": "Bond",
+      "name": "GRIP Bond — INE583D07588",
+      "institution": "GRIP",
+      "currentValue": 100698.76,
+      "investedValue": 100698.76,
+      "investedDate": "2026-06-24",
+      "maturityDate": "2027-10-24",
+      "maturityAmount": 100842.0,
+      "notes": "ISIN INE583D07588, 100 units. Invested date is ESTIMATED (~1 month before first coupon) — not stated in the GRIP returns report, please confirm actual purchase date. Total expected pre-tax return over full term: ₹113677.0.",
+      "createdAt": "2026-08-15T00:00:00.000Z",
+      "updatedAt": "2026-08-15T00:00:00.000Z",
+      "status": "active",
+      "valueHistory": [
+        {
+          "date": "2026-08-15",
+          "currentValue": 100698.76,
+          "investedValue": 100698.76
+        }
+      ],
+      "coupons": [
+        {
+          "id": "e38-c1",
+          "dueDate": "2026-07-24",
+          "expectedAmount": 842.0,
+          "status": "received",
+          "receivedDate": "2026-07-24",
+          "receivedAmount": 842.0
+        },
+        {
+          "id": "e38-c2",
+          "dueDate": "2026-08-24",
+          "expectedAmount": 871.0,
+          "status": "pending"
+        },
+        {
+          "id": "e38-c3",
+          "dueDate": "2026-09-24",
+          "expectedAmount": 871.0,
+          "status": "pending"
+        },
+        {
+          "id": "e38-c4",
+          "dueDate": "2026-10-24",
+          "expectedAmount": 842.0,
+          "status": "pending"
+        },
+        {
+          "id": "e38-c5",
+          "dueDate": "2026-11-24",
+          "expectedAmount": 871.0,
+          "status": "pending"
+        },
+        {
+          "id": "e38-c6",
+          "dueDate": "2026-12-24",
+          "expectedAmount": 842.0,
+          "status": "pending"
+        },
+        {
+          "id": "e38-c7",
+          "dueDate": "2027-01-24",
+          "expectedAmount": 871.0,
+          "status": "pending"
+        },
+        {
+          "id": "e38-c8",
+          "dueDate": "2027-02-24",
+          "expectedAmount": 871.0,
+          "status": "pending"
+        },
+        {
+          "id": "e38-c9",
+          "dueDate": "2027-03-24",
+          "expectedAmount": 786.0,
+          "status": "pending"
+        },
+        {
+          "id": "e38-c10",
+          "dueDate": "2027-04-24",
+          "expectedAmount": 871.0,
+          "status": "pending"
+        },
+        {
+          "id": "e38-c11",
+          "dueDate": "2027-05-24",
+          "expectedAmount": 842.0,
+          "status": "pending"
+        },
+        {
+          "id": "e38-c12",
+          "dueDate": "2027-06-24",
+          "expectedAmount": 871.0,
+          "status": "pending"
+        },
+        {
+          "id": "e38-c13",
+          "dueDate": "2027-07-24",
+          "expectedAmount": 842.0,
+          "status": "pending"
+        },
+        {
+          "id": "e38-c14",
+          "dueDate": "2027-08-24",
+          "expectedAmount": 871.0,
+          "status": "pending"
+        },
+        {
+          "id": "e38-c15",
+          "dueDate": "2027-09-24",
+          "expectedAmount": 871.0,
+          "status": "pending"
+        },
+        {
+          "id": "e38-c16",
+          "dueDate": "2027-10-24",
+          "expectedAmount": 100842.0,
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "id": "e39",
+      "member": "Amit",
+      "type": "asset",
+      "category": "Bond",
+      "name": "GRIP Bond — INE342T07544",
+      "institution": "GRIP",
+      "currentValue": 100276.72,
+      "investedValue": 100276.72,
+      "investedDate": "2026-07-14",
+      "maturityDate": "2027-12-31",
+      "maturityAmount": 101413.7,
+      "notes": "ISIN INE342T07544, 10 units. Invested date is ESTIMATED (~1 month before first coupon) — not stated in the GRIP returns report, please confirm actual purchase date. Total expected pre-tax return over full term: ₹115786.3.",
+      "createdAt": "2026-08-15T00:00:00.000Z",
+      "updatedAt": "2026-08-15T00:00:00.000Z",
+      "status": "active",
+      "valueHistory": [
+        {
+          "date": "2026-08-15",
+          "currentValue": 100276.72,
+          "investedValue": 100276.72
+        }
+      ],
+      "coupons": [
+        {
+          "id": "e39-c1",
+          "dueDate": "2026-08-13",
+          "expectedAmount": 913.01,
+          "status": "received",
+          "receivedDate": "2026-08-13",
+          "receivedAmount": 913.01
+        },
+        {
+          "id": "e39-c2",
+          "dueDate": "2026-09-13",
+          "expectedAmount": 913.01,
+          "status": "pending"
+        },
+        {
+          "id": "e39-c3",
+          "dueDate": "2026-10-13",
+          "expectedAmount": 883.56,
+          "status": "pending"
+        },
+        {
+          "id": "e39-c4",
+          "dueDate": "2026-11-13",
+          "expectedAmount": 913.01,
+          "status": "pending"
+        },
+        {
+          "id": "e39-c5",
+          "dueDate": "2026-12-13",
+          "expectedAmount": 883.56,
+          "status": "pending"
+        },
+        {
+          "id": "e39-c6",
+          "dueDate": "2027-01-13",
+          "expectedAmount": 913.01,
+          "status": "pending"
+        },
+        {
+          "id": "e39-c7",
+          "dueDate": "2027-02-13",
+          "expectedAmount": 913.01,
+          "status": "pending"
+        },
+        {
+          "id": "e39-c8",
+          "dueDate": "2027-03-13",
+          "expectedAmount": 824.66,
+          "status": "pending"
+        },
+        {
+          "id": "e39-c9",
+          "dueDate": "2027-04-13",
+          "expectedAmount": 913.01,
+          "status": "pending"
+        },
+        {
+          "id": "e39-c10",
+          "dueDate": "2027-05-13",
+          "expectedAmount": 883.56,
+          "status": "pending"
+        },
+        {
+          "id": "e39-c11",
+          "dueDate": "2027-06-13",
+          "expectedAmount": 913.01,
+          "status": "pending"
+        },
+        {
+          "id": "e39-c12",
+          "dueDate": "2027-07-13",
+          "expectedAmount": 883.56,
+          "status": "pending"
+        },
+        {
+          "id": "e39-c13",
+          "dueDate": "2027-08-13",
+          "expectedAmount": 913.01,
+          "status": "pending"
+        },
+        {
+          "id": "e39-c14",
+          "dueDate": "2027-09-13",
+          "expectedAmount": 913.01,
+          "status": "pending"
+        },
+        {
+          "id": "e39-c15",
+          "dueDate": "2027-10-13",
+          "expectedAmount": 883.56,
+          "status": "pending"
+        },
+        {
+          "id": "e39-c16",
+          "dueDate": "2027-11-13",
+          "expectedAmount": 913.01,
+          "status": "pending"
+        },
+        {
+          "id": "e39-c17",
+          "dueDate": "2027-12-31",
+          "expectedAmount": 101413.7,
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "id": "e40",
+      "member": "Amit",
+      "type": "asset",
+      "category": "Bond",
+      "name": "GRIP Bond — INE1PUH15019",
+      "institution": "GRIP",
+      "currentValue": 76453.63,
+      "investedValue": 76453.63,
+      "investedDate": "2025-06-25",
+      "maturityDate": "2026-05-25",
+      "maturityAmount": 2990.25,
+      "notes": "ISIN INE1PUH15019, 1 units. Invested date is ESTIMATED (~1 month before first coupon) — not stated in the GRIP returns report, please confirm actual purchase date. Total expected pre-tax return over full term: ₹80772.44.",
+      "createdAt": "2026-08-15T00:00:00.000Z",
+      "updatedAt": "2026-08-15T00:00:00.000Z",
+      "status": "active",
+      "valueHistory": [
+        {
+          "date": "2026-08-15",
+          "currentValue": 76453.63,
+          "investedValue": 76453.63
+        }
+      ],
+      "coupons": [
+        {
+          "id": "e40-c1",
+          "dueDate": "2025-07-25",
+          "expectedAmount": 7242.86,
+          "status": "received",
+          "receivedDate": "2025-07-25",
+          "receivedAmount": 7242.86
+        },
+        {
+          "id": "e40-c2",
+          "dueDate": "2025-08-25",
+          "expectedAmount": 5884.86,
+          "status": "received",
+          "receivedDate": "2025-08-25",
+          "receivedAmount": 5884.86
+        },
+        {
+          "id": "e40-c3",
+          "dueDate": "2025-08-26",
+          "expectedAmount": 1528.6,
+          "status": "received",
+          "receivedDate": "2025-08-26",
+          "receivedAmount": 1528.6
+        },
+        {
+          "id": "e40-c4",
+          "dueDate": "2025-09-25",
+          "expectedAmount": 7562.65,
+          "status": "received",
+          "receivedDate": "2025-09-25",
+          "receivedAmount": 7562.65
+        },
+        {
+          "id": "e40-c5",
+          "dueDate": "2025-10-25",
+          "expectedAmount": 7698.28,
+          "status": "received",
+          "receivedDate": "2025-10-25",
+          "receivedAmount": 7698.28
+        },
+        {
+          "id": "e40-c6",
+          "dueDate": "2025-11-25",
+          "expectedAmount": 7877.09,
+          "status": "received",
+          "receivedDate": "2025-11-25",
+          "receivedAmount": 7877.09
+        },
+        {
+          "id": "e40-c7",
+          "dueDate": "2025-12-10",
+          "expectedAmount": 1212.94,
+          "status": "received",
+          "receivedDate": "2025-12-10",
+          "receivedAmount": 1212.94
+        },
+        {
+          "id": "e40-c8",
+          "dueDate": "2025-12-25",
+          "expectedAmount": 7800.92,
+          "status": "received",
+          "receivedDate": "2025-12-25",
+          "receivedAmount": 7800.92
+        },
+        {
+          "id": "e40-c9",
+          "dueDate": "2026-01-25",
+          "expectedAmount": 7973.49,
+          "status": "received",
+          "receivedDate": "2026-01-25",
+          "receivedAmount": 7973.49
+        },
+        {
+          "id": "e40-c10",
+          "dueDate": "2026-02-25",
+          "expectedAmount": 8144.66,
+          "status": "received",
+          "receivedDate": "2026-02-25",
+          "receivedAmount": 8144.66
+        },
+        {
+          "id": "e40-c11",
+          "dueDate": "2026-03-25",
+          "expectedAmount": 8302.99,
+          "status": "received",
+          "receivedDate": "2026-03-25",
+          "receivedAmount": 8302.99
+        },
+        {
+          "id": "e40-c12",
+          "dueDate": "2026-04-25",
+          "expectedAmount": 6552.85,
+          "status": "received",
+          "receivedDate": "2026-04-25",
+          "receivedAmount": 6552.85
+        },
+        {
+          "id": "e40-c13",
+          "dueDate": "2026-05-25",
+          "expectedAmount": 2990.25,
+          "status": "received",
+          "receivedDate": "2026-05-25",
+          "receivedAmount": 2990.25
+        }
+      ]
+    },
+    {
       "id": "e10",
       "member": "Rashmi",
       "type": "asset",
