@@ -912,12 +912,13 @@
       "member": "Rashmi",
       "type": "asset",
       "category": "Stocks",
-      "name": "Shares Portfolio",
+      "name": "Shares",
       "currentValue": 120927,
       "investedValue": 68184,
       "createdAt": "2026-08-13T00:00:00.000Z",
-      "updatedAt": "2026-08-14T21:30:07.538Z",
-      "status": "active"
+      "updatedAt": "2026-08-14T22:22:00.247Z",
+      "status": "active",
+      "institution": "Kite"
     },
     {
       "id": "e12",
