@@ -1,6 +1,7 @@
 import { readData, writeData } from './github';
 import {
   Coupon,
+  DetailRecord,
   Entry,
   ManualSnapshot,
   Member,
@@ -167,6 +168,67 @@ export async function deleteEntry(id: string): Promise<PortfolioData> {
   return next;
 }
 
+// ---------------- Important Details (member-wise reference vault) ----------------
+//
+// A NEW, separate concept from Entry records above — purely informational
+// reference data (bank account numbers, IFSC, UAN/PRAN, demat/trading IDs,
+// etc). Never affects net worth or any financial totals/insights, so these
+// CRUD functions are simple — no snapshot/insights recompute needed.
+
+function generateDetailId(): string {
+  return `d_${Date.now()}_${Math.random().toString(36).slice(2, 9)}`;
+}
+
+export async function addDetail(
+  input: Omit<DetailRecord, 'id' | 'createdAt' | 'updatedAt'>
+): Promise<PortfolioData> {
+  const data = await readData();
+  const now = new Date().toISOString();
+  const detail: DetailRecord = {
+    ...input,
+    id: generateDetailId(),
+    createdAt: now,
+    updatedAt: now,
+  };
+  const next: PortfolioData = {
+    ...data,
+    importantDetails: [...(data.importantDetails || []), detail],
+  };
+  await writeData(next);
+  return next;
+}
+
+export async function updateDetail(
+  id: string,
+  updates: Partial<Omit<DetailRecord, 'id' | 'createdAt' | 'updatedAt'>>
+): Promise<PortfolioData> {
+  const data = await readData();
+  const importantDetails = data.importantDetails || [];
+  const idx = importantDetails.findIndex((d) => d.id === id);
+  if (idx === -1) {
+    throw new Error('Detail not found');
+  }
+  const existing = importantDetails[idx];
+  const updatedDetail: DetailRecord = {
+    ...existing,
+    ...updates,
+    updatedAt: new Date().toISOString(),
+  };
+  const nextDetails = [...importantDetails];
+  nextDetails[idx] = updatedDetail;
+  const next: PortfolioData = { ...data, importantDetails: nextDetails };
+  await writeData(next);
+  return next;
+}
+
+export async function deleteDetail(id: string): Promise<PortfolioData> {
+  const data = await readData();
+  const importantDetails = (data.importantDetails || []).filter((d) => d.id !== id);
+  const next: PortfolioData = { ...data, importantDetails };
+  await writeData(next);
+  return next;
+}
+
 // ---------------- Coupons (Bond entries) ----------------
 
 function generateCouponId(): string {
@@ -322,8 +384,14 @@ export function takeSnapshot(data: PortfolioData): PortfolioData {
     ...(e.investedValue !== undefined ? { investedValue: e.investedValue } : {}),
   }));
 
+  // Older data files (from before this feature existed) won't have these
+  // fields at all, which used to crash with "is not iterable" — always
+  // fall back to safe defaults instead of assuming they're present.
+  const existingSnapshots = data.manualSnapshots || [];
+  const nextSeq = data.nextSnapshotSeq ?? 1;
+
   const snapshot: ManualSnapshot = {
-    seq: data.nextSnapshotSeq,
+    seq: nextSeq,
     takenAt: new Date().toISOString(),
     totalAssets: base.totalAssets,
     totalLiabilities: base.totalLiabilities,
@@ -335,8 +403,8 @@ export function takeSnapshot(data: PortfolioData): PortfolioData {
 
   return {
     ...data,
-    manualSnapshots: [...data.manualSnapshots, snapshot],
-    nextSnapshotSeq: data.nextSnapshotSeq + 1,
+    manualSnapshots: [...existingSnapshots, snapshot],
+    nextSnapshotSeq: nextSeq + 1,
   };
 }
 
@@ -345,7 +413,7 @@ export function takeSnapshot(data: PortfolioData): PortfolioData {
 export function deleteSnapshot(data: PortfolioData, seq: number): PortfolioData {
   return {
     ...data,
-    manualSnapshots: data.manualSnapshots.filter((s) => s.seq !== seq),
+    manualSnapshots: (data.manualSnapshots || []).filter((s) => s.seq !== seq),
   };
 }
 

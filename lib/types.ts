@@ -118,6 +118,33 @@ export interface ManualSnapshot {
   entries: SnapshotEntryDetail[];
 }
 
+/** Sensitive member-wise reference info — bank account numbers, IFSC,
+ * UAN/PRAN, demat/trading IDs, etc. This is a NEW, separate concept from
+ * investment `Entry` records: it is purely informational and does NOT
+ * affect net worth or any financial totals/insights. */
+export type DetailCategory = 'Bank Account' | 'PF/UAN' | 'NPS' | 'Demat/Trading' | 'Other';
+
+export const DETAIL_CATEGORIES: DetailCategory[] = [
+  'Bank Account',
+  'PF/UAN',
+  'NPS',
+  'Demat/Trading',
+  'Other',
+];
+
+export interface DetailRecord {
+  id: string;
+  member: Member;
+  category: DetailCategory;
+  label: string; // e.g. "HDFC Savings Account", "Zerodha Client ID"
+  value: string; // the primary sensitive value, e.g. account number / UAN / client ID
+  ifsc?: string; // only relevant for Bank Account
+  branch?: string; // only relevant for Bank Account
+  notes?: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
 export interface PortfolioData {
   entries: Entry[];
   /** Legacy auto-generated daily snapshots. Frozen historical artifact as
@@ -130,4 +157,8 @@ export interface PortfolioData {
   /** Always increments, even across deletions, so snapshot numbers are
    * never reused. Starts at 1. */
   nextSnapshotSeq: number;
+  /** Member-wise sensitive reference info (bank details, UAN, PRAN, demat
+   * IDs, etc). Purely informational — never included in net worth or any
+   * financial totals/insights computation. */
+  importantDetails: DetailRecord[];
 }
