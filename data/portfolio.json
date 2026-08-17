@@ -1683,5 +1683,113 @@
   ],
   "manualSnapshots": [],
   "nextSnapshotSeq": 1,
-  "importantDetails": []
+  "importantDetails": [
+    {
+      "id": "d1",
+      "member": "Amit",
+      "category": "Bank Account",
+      "label": "HDFC Savings Account",
+      "value": "08821130002382",
+      "createdAt": "2026-08-17T00:00:00.000Z",
+      "updatedAt": "2026-08-17T00:00:00.000Z",
+      "ifsc": "HDFC0000962",
+      "branch": "Bibewadi"
+    },
+    {
+      "id": "d2",
+      "member": "Rashmi",
+      "category": "Bank Account",
+      "label": "HDFC Savings Account",
+      "value": "50100671381489",
+      "createdAt": "2026-08-17T00:00:00.000Z",
+      "updatedAt": "2026-08-17T00:00:00.000Z",
+      "ifsc": "HDFC0005718",
+      "branch": "Katraj Kondhwa"
+    },
+    {
+      "id": "d3",
+      "member": "Ajit",
+      "category": "Bank Account",
+      "label": "HDFC Savings Account",
+      "value": "50100679761919",
+      "createdAt": "2026-08-17T00:00:00.000Z",
+      "updatedAt": "2026-08-17T00:00:00.000Z",
+      "ifsc": "HDFC0005718",
+      "branch": "Katraj Kondhwa"
+    },
+    {
+      "id": "d4",
+      "member": "Amit",
+      "category": "Bank Account",
+      "label": "SBI Savings Account",
+      "value": "20245628471",
+      "createdAt": "2026-08-17T00:00:00.000Z",
+      "updatedAt": "2026-08-17T00:00:00.000Z",
+      "branch": "Bibwewadi"
+    },
+    {
+      "id": "d5",
+      "member": "Amit",
+      "category": "Bank Account",
+      "label": "SBI Overdraft Account",
+      "value": "39411649712",
+      "createdAt": "2026-08-17T00:00:00.000Z",
+      "updatedAt": "2026-08-17T00:00:00.000Z",
+      "branch": "PBB Aundh Pune"
+    },
+    {
+      "id": "d6",
+      "member": "Amit",
+      "category": "PF/UAN",
+      "label": "UAN (PF)",
+      "value": "100080104304",
+      "createdAt": "2026-08-17T00:00:00.000Z",
+      "updatedAt": "2026-08-17T00:00:00.000Z"
+    },
+    {
+      "id": "d7",
+      "member": "Amit",
+      "category": "NPS",
+      "label": "NPS PRAN",
+      "value": "110183627861",
+      "createdAt": "2026-08-17T00:00:00.000Z",
+      "updatedAt": "2026-08-17T00:00:00.000Z"
+    },
+    {
+      "id": "d8",
+      "member": "Amit",
+      "category": "Demat/Trading",
+      "label": "Zerodha DP/BO ID",
+      "value": "1208160026352432",
+      "createdAt": "2026-08-17T00:00:00.000Z",
+      "updatedAt": "2026-08-17T00:00:00.000Z"
+    },
+    {
+      "id": "d9",
+      "member": "Rashmi",
+      "category": "Demat/Trading",
+      "label": "Zerodha DP/BO ID",
+      "value": "1208160023116904",
+      "createdAt": "2026-08-17T00:00:00.000Z",
+      "updatedAt": "2026-08-17T00:00:00.000Z"
+    },
+    {
+      "id": "d10",
+      "member": "Amit",
+      "category": "Demat/Trading",
+      "label": "Zerodha Client ID",
+      "value": "PE7633",
+      "createdAt": "2026-08-17T00:00:00.000Z",
+      "updatedAt": "2026-08-17T00:00:00.000Z"
+    },
+    {
+      "id": "d11",
+      "member": "Rashmi",
+      "category": "Demat/Trading",
+      "label": "Zerodha Client ID",
+      "value": "GH0524",
+      "createdAt": "2026-08-17T00:00:00.000Z",
+      "updatedAt": "2026-08-17T00:00:00.000Z"
+    }
+  ]
 }
