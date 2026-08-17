@@ -118,13 +118,17 @@ export interface ManualSnapshot {
   entries: SnapshotEntryDetail[];
 }
 
-/** Sensitive member-wise reference info — bank account numbers, IFSC,
- * UAN/PRAN, demat/trading IDs, etc. This is a NEW, separate concept from
- * investment `Entry` records: it is purely informational and does NOT
- * affect net worth or any financial totals/insights. */
-export type DetailCategory = 'Bank Account' | 'PF/UAN' | 'NPS' | 'Demat/Trading' | 'Other';
+/** Sensitive person-wise reference info — Aadhaar, PAN, bank account
+ * numbers, IFSC, UAN/PRAN, demat/trading IDs, etc. This is a NEW, separate
+ * concept from investment `Entry` records: it is purely informational and
+ * does NOT affect net worth or any financial totals/insights. */
+export type DetailCategory = 'Aadhaar' | 'PAN' | 'Bank Account' | 'PF/UAN' | 'NPS' | 'Demat/Trading' | 'Other';
 
+/** Canonical display order for detail categories (also the section order
+ * used when the Details tab groups records by category). */
 export const DETAIL_CATEGORIES: DetailCategory[] = [
+  'Aadhaar',
+  'PAN',
   'Bank Account',
   'PF/UAN',
   'NPS',
@@ -132,9 +136,18 @@ export const DETAIL_CATEGORIES: DetailCategory[] = [
   'Other',
 ];
 
+/** People who can have a Details record. Unlike `MEMBERS` (which drives
+ * net-worth calculations and is locked to the 4 tracked investment
+ * members), this is only a UI convenience list of quick-pick names for the
+ * Details vault — `DetailRecord.member` is a free-text string so any other
+ * person (e.g. a child with no investment entries) can also be recorded. */
+export const DETAIL_PEOPLE: string[] = ['Amit', 'Rashmi', 'Ajit', 'Suvarna', 'Viaan', 'Yuvaan'];
+
 export interface DetailRecord {
   id: string;
-  member: Member;
+  /** Free-text person name — NOT restricted to `Member`/`MEMBERS`. See
+   * `DETAIL_PEOPLE` for the preset quick-pick list offered in the UI. */
+  member: string;
   category: DetailCategory;
   label: string; // e.g. "HDFC Savings Account", "Zerodha Client ID"
   value: string; // the primary sensitive value, e.g. account number / UAN / client ID
@@ -157,8 +170,9 @@ export interface PortfolioData {
   /** Always increments, even across deletions, so snapshot numbers are
    * never reused. Starts at 1. */
   nextSnapshotSeq: number;
-  /** Member-wise sensitive reference info (bank details, UAN, PRAN, demat
-   * IDs, etc). Purely informational — never included in net worth or any
-   * financial totals/insights computation. */
+  /** Person-wise sensitive reference info (Aadhaar, PAN, bank details, UAN,
+   * PRAN, demat IDs, etc). Purely informational — never included in net
+   * worth or any financial totals/insights computation. Covers any person
+   * (see `DetailRecord.member`), not just the 4 tracked investment members. */
   importantDetails: DetailRecord[];
 }

@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { requireAuth } from '@/lib/requireAuth';
 import { addDetail, getPortfolio } from '@/lib/portfolio';
-import { DETAIL_CATEGORIES, MEMBERS } from '@/lib/types';
+import { DETAIL_CATEGORIES } from '@/lib/types';
 
 export async function GET() {
   const unauthorized = await requireAuth();
@@ -22,8 +22,8 @@ export async function POST(req: NextRequest) {
 
   const { member, category, label, value, ifsc, branch, notes } = body;
 
-  if (!MEMBERS.includes(member)) {
-    return NextResponse.json({ error: 'Invalid member' }, { status: 400 });
+  if (!member || typeof member !== 'string' || !member.trim()) {
+    return NextResponse.json({ error: 'Person is required' }, { status: 400 });
   }
   if (!DETAIL_CATEGORIES.includes(category)) {
     return NextResponse.json({ error: 'Invalid category' }, { status: 400 });
@@ -36,7 +36,7 @@ export async function POST(req: NextRequest) {
   }
 
   const data = await addDetail({
-    member,
+    member: member.trim(),
     category,
     label,
     value,

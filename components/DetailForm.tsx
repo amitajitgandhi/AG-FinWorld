@@ -2,7 +2,8 @@
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { DETAIL_CATEGORIES, DetailCategory, DetailRecord, Member, MEMBERS } from '@/lib/types';
+import { DETAIL_CATEGORIES, DETAIL_PEOPLE, DetailCategory, DetailRecord } from '@/lib/types';
+import { DETAIL_CATEGORY_STYLE } from '@/lib/detailStyle';
 import { apiSend } from '@/lib/useClient';
 
 interface DetailFormProps {
@@ -12,7 +13,14 @@ interface DetailFormProps {
 
 export default function DetailForm({ mode, initial }: DetailFormProps) {
   const router = useRouter();
-  const [member, setMember] = useState<Member>(initial?.member || 'Amit');
+
+  const initialIsPreset = !initial || DETAIL_PEOPLE.includes(initial.member);
+  const [person, setPerson] = useState<string>(
+    initialIsPreset ? initial?.member || DETAIL_PEOPLE[0] : DETAIL_PEOPLE[0]
+  );
+  const [useCustomPerson, setUseCustomPerson] = useState<boolean>(!initialIsPreset);
+  const [customPerson, setCustomPerson] = useState<string>(!initialIsPreset ? initial!.member : '');
+
   const [category, setCategory] = useState<DetailCategory>(
     initial?.category || (DETAIL_CATEGORIES[0] as DetailCategory)
   );
@@ -30,6 +38,12 @@ export default function DetailForm({ mode, initial }: DetailFormProps) {
     e.preventDefault();
     setError(null);
 
+    const member = useCustomPerson ? customPerson.trim() : person;
+
+    if (!member) {
+      setError('Person is required');
+      return;
+    }
     if (!label.trim()) {
       setError('Label is required');
       return;
@@ -81,21 +95,42 @@ export default function DetailForm({ mode, initial }: DetailFormProps) {
   return (
     <form onSubmit={handleSubmit} className="space-y-4 pb-8">
       <div>
-        <label className="label">Member</label>
-        <div className="grid grid-cols-4 gap-2">
-          {MEMBERS.map((m) => (
+        <label className="label">Person</label>
+        <div className="grid grid-cols-3 gap-2">
+          {DETAIL_PEOPLE.map((p) => (
             <button
               type="button"
-              key={m}
-              onClick={() => setMember(m)}
+              key={p}
+              onClick={() => {
+                setPerson(p);
+                setUseCustomPerson(false);
+              }}
               className={`rounded-lg py-2 text-sm font-medium ${
-                m === member ? 'bg-brand-700 text-white' : 'bg-gray-100 text-gray-600'
+                !useCustomPerson && p === person ? 'bg-brand-700 text-white' : 'bg-gray-100 text-gray-600'
               }`}
             >
-              {m}
+              {p}
             </button>
           ))}
+          <button
+            type="button"
+            onClick={() => setUseCustomPerson(true)}
+            className={`rounded-lg py-2 text-sm font-medium ${
+              useCustomPerson ? 'bg-brand-700 text-white' : 'bg-gray-100 text-gray-600'
+            }`}
+          >
+            Other
+          </button>
         </div>
+        {useCustomPerson && (
+          <input
+            className="input mt-2"
+            value={customPerson}
+            onChange={(e) => setCustomPerson(e.target.value)}
+            placeholder="Enter name"
+            required
+          />
+        )}
       </div>
 
       <div>
@@ -110,7 +145,7 @@ export default function DetailForm({ mode, initial }: DetailFormProps) {
         >
           {DETAIL_CATEGORIES.map((c) => (
             <option key={c} value={c}>
-              {c}
+              {DETAIL_CATEGORY_STYLE[c].icon} {DETAIL_CATEGORY_STYLE[c].label}
             </option>
           ))}
         </select>

@@ -101,10 +101,8 @@ export default function InsightsPage() {
   if (error) return <p className="py-10 text-center text-red-600">{error}</p>;
   if (!insights || !data) return <Loading />;
 
-  // Older data files (from before this feature existed) may not have this
-  // field at all — fall back to an empty array instead of crashing.
-  const manualSnapshots = [...(data.manualSnapshots || [])].sort((a, b) => b.seq - a.seq);
-  const snapshotTrendData = [...(data.manualSnapshots || [])]
+  const manualSnapshots = [...data.manualSnapshots].sort((a, b) => b.seq - a.seq);
+  const snapshotTrendData = [...data.manualSnapshots]
     .sort((a, b) => a.seq - b.seq)
     .map((s) => ({ label: `#${s.seq}`, netWorth: s.netWorth }));
 

@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { requireAuth } from '@/lib/requireAuth';
 import { updateDetail, deleteDetail } from '@/lib/portfolio';
-import { DETAIL_CATEGORIES, MEMBERS } from '@/lib/types';
+import { DETAIL_CATEGORIES } from '@/lib/types';
 
 export async function PUT(req: NextRequest, { params }: { params: { id: string } }) {
   const unauthorized = await requireAuth();
@@ -15,10 +15,10 @@ export async function PUT(req: NextRequest, { params }: { params: { id: string }
   const updates: Record<string, unknown> = {};
 
   if (body.member !== undefined) {
-    if (!MEMBERS.includes(body.member)) {
-      return NextResponse.json({ error: 'Invalid member' }, { status: 400 });
+    if (typeof body.member !== 'string' || !body.member.trim()) {
+      return NextResponse.json({ error: 'Person is required' }, { status: 400 });
     }
-    updates.member = body.member;
+    updates.member = body.member.trim();
   }
   if (body.category !== undefined) {
     if (!DETAIL_CATEGORIES.includes(body.category)) {
