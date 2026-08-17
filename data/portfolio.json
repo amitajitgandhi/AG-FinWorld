@@ -1680,5 +1680,8 @@
         "Fixed Deposit": 2113365
       }
     }
-  ]
+  ],
+  "manualSnapshots": [],
+  "nextSnapshotSeq": 1,
+  "importantDetails": []
 }
