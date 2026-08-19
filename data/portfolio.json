@@ -1836,6 +1836,14 @@
       "notes": "20000 + 21000 CLB",
       "id": "u_1787145935468_twn896d",
       "createdAt": "2026-08-19T13:25:35.468Z"
+    },
+    {
+      "name": "MP Society",
+      "amount": 799,
+      "dueDate": "2026-08-12",
+      "notes": "Watchman Recharge",
+      "id": "u_1787146062316_y1yemf9",
+      "createdAt": "2026-08-19T13:27:42.316Z"
     }
   ]
 }
