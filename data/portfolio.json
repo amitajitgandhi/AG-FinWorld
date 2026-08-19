@@ -952,7 +952,7 @@
       "member": "Rashmi",
       "type": "asset",
       "category": "Bond",
-      "name": "TOPAZ MoneyView AA May'27",
+      "name": "TOPAZ MoneyView",
       "institution": "GRIP",
       "currentValue": 196280.4,
       "investedValue": 196280.4,
@@ -961,7 +961,7 @@
       "maturityAmount": 27800,
       "notes": "ISIN INE2V4Q15027, 200000 units. Real coupon history confirmed 17-Aug-2026.",
       "createdAt": "2026-08-15T00:00:00.000Z",
-      "updatedAt": "2026-08-17T00:00:00.000Z",
+      "updatedAt": "2026-08-19T13:33:02.066Z",
       "status": "active",
       "valueHistory": [
         {
