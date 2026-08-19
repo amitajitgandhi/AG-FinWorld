@@ -5,11 +5,11 @@ import { usePathname } from 'next/navigation';
 
 const TABS = [
   { href: '/', label: 'Dashboard', icon: '🏠' },
-  { href: '/members/Amit', label: 'Members', icon: '👥', matchPrefix: '/members' },
+  { href: '/members/All', label: 'Details', icon: '👥', matchPrefix: '/members' },
   { href: '/add', label: 'Add', icon: '➕' },
   { href: '/insights', label: 'Insights', icon: '📊' },
   { href: '/this-month', label: 'This Month', icon: '📅' },
-  { href: '/details', label: 'Details', icon: '🔐' },
+  { href: '/details', label: 'PI', icon: '🔐' },
 ];
 
 export default function BottomNav() {

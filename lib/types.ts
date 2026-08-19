@@ -81,6 +81,13 @@ export interface Entry {
    * changed (same-day edits upsert/overwrite that day's point rather than
    * appending duplicates). date = YYYY-MM-DD. */
   valueHistory?: { date: string; currentValue: number; investedValue?: number }[];
+  /** Only meaningful for category === 'Gold'. When set, `currentValue` is
+   * automatically kept in sync as weightGrams * PortfolioData.settings
+   * .goldPricePerGram — both when this entry is saved and whenever the
+   * global gold price is updated (see updateGoldPrice in lib/portfolio.ts).
+   * Existing Gold entries without a weight keep their manually-entered
+   * currentValue untouched. */
+  weightGrams?: number;
 }
 
 export interface Snapshot {
@@ -158,6 +165,20 @@ export interface DetailRecord {
   updatedAt: string;
 }
 
+/** Money owed TO the family that's expected to be collected — separate
+ * from investment `Entry` records and never counted in net worth/insights
+ * (kept intentionally simple: just enough to remind someone to collect
+ * it). Deleting the record (via the "Received" button) IS how it's marked
+ * collected — there's no separate status field. */
+export interface UdharEntry {
+  id: string;
+  name: string;
+  amount: number;
+  dueDate?: string; // ISO date, optional
+  notes?: string;
+  createdAt: string;
+}
+
 export interface PortfolioData {
   entries: Entry[];
   /** Legacy auto-generated daily snapshots. Frozen historical artifact as
@@ -175,4 +196,17 @@ export interface PortfolioData {
    * worth or any financial totals/insights computation. Covers any person
    * (see `DetailRecord.member`), not just the 4 tracked investment members. */
   importantDetails: DetailRecord[];
+  /** Portfolio-wide settings. Optional/may be entirely absent on older data
+   * files — always guard with `data.settings || {}` rather than assuming
+   * it's present (the manualSnapshots feature learned this lesson the hard
+   * way; don't repeat that mistake here). */
+  settings?: {
+    /** ₹ per gram. When updated, every Gold entry that has `weightGrams`
+     * set gets its `currentValue` recomputed automatically. */
+    goldPricePerGram?: number;
+    goldPriceUpdatedAt?: string;
+  };
+  /** Udhar (money to collect) records. Optional/may be absent on older data
+   * files — always guard with `data.udhar || []`. */
+  udhar?: UdharEntry[];
 }

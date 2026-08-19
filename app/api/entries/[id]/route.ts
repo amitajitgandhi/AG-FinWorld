@@ -70,6 +70,9 @@ export async function PUT(req: NextRequest, { params }: { params: { id: string }
     // coupons array (existing coupons plus any additions/patches).
     updates.coupons = Array.isArray(body.coupons) ? body.coupons : undefined;
   }
+  if (body.weightGrams !== undefined) {
+    updates.weightGrams = typeof body.weightGrams === 'number' ? body.weightGrams : undefined;
+  }
 
   try {
     const data = await updateEntry(params.id, updates);

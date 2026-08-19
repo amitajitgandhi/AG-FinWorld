@@ -189,7 +189,7 @@ export default function DetailsPage() {
   return (
     <div className="space-y-4 pb-4">
       <div className="flex items-center justify-between">
-        <h1 className="text-lg font-bold">Details</h1>
+        <h1 className="text-lg font-bold">PI</h1>
         <Link href="/details/add" className="btn-primary px-3 py-1.5 text-sm">
           + Add Detail
         </Link>

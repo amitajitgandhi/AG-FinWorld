@@ -26,6 +26,7 @@ export async function POST(req: NextRequest) {
     maturityAmount,
     investedDate,
     notes,
+    weightGrams,
   } = body;
 
   if (!MEMBERS.includes(member)) {
@@ -41,7 +42,11 @@ export async function POST(req: NextRequest) {
   if (!name || typeof name !== 'string') {
     return NextResponse.json({ error: 'Name is required' }, { status: 400 });
   }
-  if (typeof currentValue !== 'number' || Number.isNaN(currentValue)) {
+  // Gold entries with a weight get currentValue computed automatically
+  // (weight * global gold price) inside addEntry, so it's fine if the
+  // client didn't send a usable one yet — everything else still requires it.
+  const isWeightedGold = category === 'Gold' && typeof weightGrams === 'number';
+  if (!isWeightedGold && (typeof currentValue !== 'number' || Number.isNaN(currentValue))) {
     return NextResponse.json({ error: 'currentValue must be a number' }, { status: 400 });
   }
 
@@ -51,13 +56,14 @@ export async function POST(req: NextRequest) {
     category,
     name,
     institution: institution || undefined,
-    currentValue,
+    currentValue: typeof currentValue === 'number' ? currentValue : 0,
     investedValue: typeof investedValue === 'number' ? investedValue : undefined,
     interestRate: typeof interestRate === 'number' ? interestRate : undefined,
     maturityDate: maturityDate || undefined,
     maturityAmount: typeof maturityAmount === 'number' ? maturityAmount : undefined,
     investedDate: investedDate || undefined,
     notes: notes || undefined,
+    weightGrams: typeof weightGrams === 'number' ? weightGrams : undefined,
     status: 'active',
   });
 

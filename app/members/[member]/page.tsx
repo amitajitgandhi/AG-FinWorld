@@ -5,7 +5,15 @@ import Link from 'next/link';
 import { useParams } from 'next/navigation';
 import { apiGet } from '@/lib/useClient';
 import { formatINR, formatDate } from '@/lib/format';
-import { PortfolioData, MEMBERS, Member, Entry, Category } from '@/lib/types';
+import {
+  PortfolioData,
+  MEMBERS,
+  Member,
+  Entry,
+  Category,
+  ASSET_CATEGORIES,
+  LIABILITY_CATEGORIES,
+} from '@/lib/types';
 import { CATEGORY_STYLE } from '@/lib/categoryStyle';
 import Loading from '@/components/Loading';
 
@@ -49,13 +57,17 @@ function nextCouponForEntry(
   return { dueDate: next.dueDate, expectedAmount: next.expectedAmount, overdue: next.dueDate < today };
 }
 
+const ALL_CATEGORIES: Category[] = [...ASSET_CATEGORIES, ...LIABILITY_CATEGORIES];
+
 export default function MemberPage() {
   const params = useParams<{ member: string }>();
-  const member = params.member as Member;
+  const memberParam = params.member;
+  const member = memberParam as Member | 'All';
 
   const [data, setData] = useState<PortfolioData | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [showClosed, setShowClosed] = useState(false);
+  const [categoryFilter, setCategoryFilter] = useState<Category | 'All'>('All');
 
   useEffect(() => {
     apiGet<{ data: PortfolioData }>('/api/data')
@@ -67,27 +79,42 @@ export default function MemberPage() {
     if (!data) return null;
     // Active entries only — closed/matured entries are shown separately
     // below in the "Matured / Closed" card.
-    const memberEntries = data.entries.filter((e) => e.member === member && e.status !== 'closed');
+    const memberEntries = data.entries.filter(
+      (e) =>
+        (member === 'All' || e.member === member) &&
+        e.status !== 'closed' &&
+        (categoryFilter === 'All' || e.category === categoryFilter)
+    );
     const groups: Record<string, Entry[]> = {};
     for (const e of memberEntries) {
       groups[e.category] = groups[e.category] || [];
       groups[e.category].push(e);
     }
     return groups;
-  }, [data, member]);
+  }, [data, member, categoryFilter]);
 
   const closedEntries = useMemo(() => {
     if (!data) return [];
-    return data.entries.filter((e) => e.member === member && e.status === 'closed');
-  }, [data, member]);
+    return data.entries.filter(
+      (e) =>
+        (member === 'All' || e.member === member) &&
+        e.status === 'closed' &&
+        (categoryFilter === 'All' || e.category === categoryFilter)
+    );
+  }, [data, member, categoryFilter]);
 
-  if (!MEMBERS.includes(member)) {
+  if (member !== 'All' && !MEMBERS.includes(member)) {
     return <p className="py-10 text-center text-red-600">Unknown member</p>;
   }
   if (error) return <p className="py-10 text-center text-red-600">{error}</p>;
   if (!data || !grouped) return <Loading />;
 
-  const memberEntries = data.entries.filter((e) => e.member === member && e.status !== 'closed');
+  const memberEntries = data.entries.filter(
+    (e) =>
+      (member === 'All' || e.member === member) &&
+      e.status !== 'closed' &&
+      (categoryFilter === 'All' || e.category === categoryFilter)
+  );
   const assets = memberEntries.filter((e) => e.type === 'asset').reduce((s, e) => s + e.currentValue, 0);
   const liabilities = memberEntries
     .filter((e) => e.type === 'liability')
@@ -95,8 +122,10 @@ export default function MemberPage() {
 
   return (
     <div className="space-y-4 pb-4">
+      <h1 className="text-lg font-bold">Details</h1>
+
       <div className="flex gap-2 overflow-x-auto">
-        {MEMBERS.map((m) => (
+        {(['All', ...MEMBERS] as const).map((m) => (
           <Link
             key={m}
             href={`/members/${m}`}
@@ -109,8 +138,29 @@ export default function MemberPage() {
         ))}
       </div>
 
+      <div className="flex items-center gap-2">
+        <label htmlFor="categoryFilter" className="text-xs font-medium text-gray-500">
+          Asset type
+        </label>
+        <select
+          id="categoryFilter"
+          className="input flex-1 py-1.5 text-sm"
+          value={categoryFilter}
+          onChange={(e) => setCategoryFilter(e.target.value as Category | 'All')}
+        >
+          <option value="All">All categories</option>
+          {ALL_CATEGORIES.map((c) => (
+            <option key={c} value={c}>
+              {c}
+            </option>
+          ))}
+        </select>
+      </div>
+
       <section className="card">
-        <p className="text-sm text-gray-500">{member}&apos;s Net Worth</p>
+        <p className="text-sm text-gray-500">
+          {member === 'All' ? 'Family' : `${member}'s`} Net Worth
+        </p>
         <p className="text-2xl font-bold">{formatINR(assets - liabilities)}</p>
         <div className="mt-2 flex gap-4 text-sm">
           <span className="text-brand-700">Assets: {formatINR(assets)}</span>
@@ -119,7 +169,7 @@ export default function MemberPage() {
       </section>
 
       {Object.entries(grouped).length === 0 && (
-        <p className="py-10 text-center text-gray-400">No entries yet. Tap Add to create one.</p>
+        <p className="py-10 text-center text-gray-400">No entries match these filters.</p>
       )}
 
       {Object.entries(grouped).map(([category, entries]) => {
@@ -160,7 +210,14 @@ export default function MemberPage() {
                             {style.icon}
                           </span>
                           <div>
-                            <p className="font-medium">{entry.name}</p>
+                            <p className="font-medium">
+                              {entry.name}
+                              {member === 'All' && (
+                                <span className="ml-1.5 rounded-full bg-gray-100 px-1.5 py-0.5 text-[10px] font-medium text-gray-500">
+                                  {entry.member}
+                                </span>
+                              )}
+                            </p>
                             {entry.institution && <p className="text-xs text-gray-400">{entry.institution}</p>}
                             <p className="text-xs text-gray-400">Updated {formatDate(entry.updatedAt)}</p>
                           </div>
@@ -309,7 +366,14 @@ export default function MemberPage() {
                   className="flex items-center justify-between rounded-lg border border-gray-100 p-2.5"
                 >
                   <div>
-                    <p className="font-medium">{entry.name}</p>
+                    <p className="font-medium">
+                      {entry.name}
+                      {member === 'All' && (
+                        <span className="ml-1.5 rounded-full bg-gray-100 px-1.5 py-0.5 text-[10px] font-medium text-gray-500">
+                          {entry.member}
+                        </span>
+                      )}
+                    </p>
                     <p className="text-xs text-gray-400">
                       {entry.category} · Closed {formatDate(entry.closedDate || '')}
                     </p>

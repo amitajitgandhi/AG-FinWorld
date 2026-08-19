@@ -58,6 +58,9 @@ export default function InsightsPage() {
   const [snapshotBusy, setSnapshotBusy] = useState(false);
   const [snapshotMessage, setSnapshotMessage] = useState<string | null>(null);
   const [pdfBusy, setPdfBusy] = useState(false);
+  const [goldPriceInput, setGoldPriceInput] = useState('');
+  const [goldPriceBusy, setGoldPriceBusy] = useState(false);
+  const [goldPriceMessage, setGoldPriceMessage] = useState<string | null>(null);
 
   function refetch() {
     return apiGet<{ data: PortfolioData; insights: Insights }>('/api/data')
@@ -71,6 +74,12 @@ export default function InsightsPage() {
   useEffect(() => {
     refetch();
   }, []);
+
+  useEffect(() => {
+    if (data?.settings?.goldPricePerGram !== undefined) {
+      setGoldPriceInput(String(data.settings.goldPricePerGram));
+    }
+  }, [data?.settings?.goldPricePerGram]);
 
   async function handleTakeSnapshot() {
     setSnapshotBusy(true);
@@ -96,6 +105,40 @@ export default function InsightsPage() {
       setError((err as Error).message);
     } finally {
       setPdfBusy(false);
+    }
+  }
+
+  function handleDownloadBackup() {
+    if (!data) return;
+    const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    const stamp = new Date().toISOString().slice(0, 10);
+    a.href = url;
+    a.download = `ag-finworld-backup-${stamp}.json`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }
+
+  async function handleSaveGoldPrice() {
+    const price = parseFloat(goldPriceInput);
+    if (!price || Number.isNaN(price) || price <= 0) {
+      setGoldPriceMessage('Enter a valid price');
+      return;
+    }
+    setGoldPriceBusy(true);
+    setGoldPriceMessage(null);
+    try {
+      await apiSend('/api/settings/gold-price', 'POST', { pricePerGram: price });
+      await refetch();
+      setGoldPriceMessage('Gold price updated — all Gold entries with a weight have been recalculated.');
+      setTimeout(() => setGoldPriceMessage(null), 4000);
+    } catch (err) {
+      setError((err as Error).message);
+    } finally {
+      setGoldPriceBusy(false);
     }
   }
 
@@ -136,14 +179,23 @@ export default function InsightsPage() {
     <div className="space-y-6 pb-8">
       <div className="flex items-center justify-between gap-2">
         <h1 className="text-lg font-bold">Insights</h1>
-        <button
-          type="button"
-          onClick={handleExportPdf}
-          disabled={pdfBusy}
-          className="btn-secondary px-3 py-1.5 text-xs"
-        >
-          {pdfBusy ? 'Exporting...' : '📄 Export PDF'}
-        </button>
+        <div className="flex gap-2">
+          <button
+            type="button"
+            onClick={handleDownloadBackup}
+            className="btn-secondary px-3 py-1.5 text-xs"
+          >
+            ⬇ Backup JSON
+          </button>
+          <button
+            type="button"
+            onClick={handleExportPdf}
+            disabled={pdfBusy}
+            className="btn-secondary px-3 py-1.5 text-xs"
+          >
+            {pdfBusy ? 'Exporting...' : '📄 Export PDF'}
+          </button>
+        </div>
       </div>
 
       <section className="card">
@@ -203,6 +255,39 @@ export default function InsightsPage() {
             </li>
           ))}
         </ul>
+      </section>
+
+      <section className="card">
+        <h2 className="text-sm font-semibold text-gray-600">Gold Price</h2>
+        <p className="mt-1 text-xs text-gray-400">
+          Set the current price per gram — every Gold entry with a weight will be revalued automatically.
+        </p>
+        <div className="mt-3 flex items-center gap-2">
+          <span className="text-sm text-gray-500">₹</span>
+          <input
+            type="number"
+            inputMode="decimal"
+            className="input flex-1"
+            placeholder="e.g. 7250"
+            value={goldPriceInput}
+            onChange={(e) => setGoldPriceInput(e.target.value)}
+          />
+          <span className="whitespace-nowrap text-xs text-gray-400">/ gram</span>
+          <button
+            type="button"
+            onClick={handleSaveGoldPrice}
+            disabled={goldPriceBusy}
+            className="btn-primary px-3 py-1.5 text-xs"
+          >
+            {goldPriceBusy ? 'Saving...' : 'Save'}
+          </button>
+        </div>
+        {goldPriceMessage && <p className="mt-2 text-xs font-medium text-brand-700">{goldPriceMessage}</p>}
+        {data.settings?.goldPriceUpdatedAt && (
+          <p className="mt-2 text-xs text-gray-400">
+            Last updated {formatDateTime(data.settings.goldPriceUpdatedAt)}
+          </p>
+        )}
       </section>
 
       <section className="card">

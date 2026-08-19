@@ -9,6 +9,7 @@ import {
   PortfolioData,
   Snapshot,
   SnapshotEntryDetail,
+  UdharEntry,
 } from './types';
 import { xirr } from './xirr';
 import { PRIMARY_BANK_INSTITUTION } from './constants';
@@ -110,6 +111,19 @@ export async function getPortfolio(): Promise<PortfolioData> {
   return readData();
 }
 
+/** If this is a Gold entry with a weight set, its currentValue is derived
+ * from weight * the global gold price rather than being manually entered —
+ * keeps it in sync automatically whenever the entry is saved. Entries
+ * without a weight (e.g. existing manually-valued Gold holdings) are left
+ * untouched. If no global price has been set yet, falls back to whatever
+ * currentValue was already given (nothing to compute with). */
+function applyGoldWeightPricing(entry: Entry, data: PortfolioData): Entry {
+  if (entry.category !== 'Gold' || entry.weightGrams === undefined) return entry;
+  const price = data.settings?.goldPricePerGram;
+  if (price === undefined) return entry;
+  return { ...entry, currentValue: Math.round(entry.weightGrams * price * 100) / 100 };
+}
+
 export async function addEntry(input: Omit<Entry, 'id' | 'createdAt' | 'updatedAt'>): Promise<PortfolioData> {
   const data = await readData();
   const now = new Date().toISOString();
@@ -119,6 +133,7 @@ export async function addEntry(input: Omit<Entry, 'id' | 'createdAt' | 'updatedA
     createdAt: now,
     updatedAt: now,
   };
+  entry = applyGoldWeightPricing(entry, data);
   entry = upsertValueHistoryPoint(entry, now.slice(0, 10), entry.currentValue, entry.investedValue);
   const next: PortfolioData = { ...data, entries: [...data.entries, entry] };
   await writeData(next);
@@ -140,9 +155,14 @@ export async function updateEntry(
     ...updates,
     updatedAt: new Date().toISOString(),
   };
+  updatedEntry = applyGoldWeightPricing(updatedEntry, data);
 
+  // Compare against the entry AFTER gold-weight repricing (not just the raw
+  // `updates` payload) so a weight/price-driven currentValue change is
+  // still recorded in valueHistory even when the client never sent an
+  // explicit `currentValue` itself.
   const valueChanged =
-    (updates.currentValue !== undefined && updates.currentValue !== existing.currentValue) ||
+    updatedEntry.currentValue !== existing.currentValue ||
     (updates.investedValue !== undefined && updates.investedValue !== existing.investedValue);
   if (valueChanged) {
     updatedEntry = upsertValueHistoryPoint(
@@ -164,6 +184,35 @@ export async function deleteEntry(id: string): Promise<PortfolioData> {
   const data = await readData();
   const entries = data.entries.filter((e) => e.id !== id);
   const next: PortfolioData = { ...data, entries };
+  await writeData(next);
+  return next;
+}
+
+/** Updates the global gold price (₹/gram) and recomputes `currentValue` for
+ * every active Gold entry that has a `weightGrams` set, across ALL members
+ * — that's the whole point of tracking weight instead of a manually-typed
+ * value. Gold entries without a weight (valued the old manual way) are left
+ * completely untouched. Recomputed entries also get a valueHistory point
+ * for today so their trend still reflects the repricing. */
+export async function updateGoldPrice(pricePerGram: number): Promise<PortfolioData> {
+  const data = await readData();
+  const today = todayISODate();
+  const entries = data.entries.map((e) => {
+    if (e.category !== 'Gold' || e.weightGrams === undefined) return e;
+    const newValue = Math.round(e.weightGrams * pricePerGram * 100) / 100;
+    if (newValue === e.currentValue) return e;
+    const repriced: Entry = { ...e, currentValue: newValue, updatedAt: new Date().toISOString() };
+    return upsertValueHistoryPoint(repriced, today, repriced.currentValue, repriced.investedValue);
+  });
+  const next: PortfolioData = {
+    ...data,
+    entries,
+    settings: {
+      ...(data.settings || {}),
+      goldPricePerGram: pricePerGram,
+      goldPriceUpdatedAt: new Date().toISOString(),
+    },
+  };
   await writeData(next);
   return next;
 }
@@ -225,6 +274,34 @@ export async function deleteDetail(id: string): Promise<PortfolioData> {
   const data = await readData();
   const importantDetails = (data.importantDetails || []).filter((d) => d.id !== id);
   const next: PortfolioData = { ...data, importantDetails };
+  await writeData(next);
+  return next;
+}
+
+function generateUdharId(): string {
+  return `u_${Date.now()}_${Math.random().toString(36).slice(2, 9)}`;
+}
+
+export async function addUdhar(
+  input: Omit<UdharEntry, 'id' | 'createdAt'>
+): Promise<PortfolioData> {
+  const data = await readData();
+  const entry: UdharEntry = {
+    ...input,
+    id: generateUdharId(),
+    createdAt: new Date().toISOString(),
+  };
+  const next: PortfolioData = { ...data, udhar: [...(data.udhar || []), entry] };
+  await writeData(next);
+  return next;
+}
+
+/** "Received" is modeled as deletion — there's no separate collected/
+ * pending status to track once the money's back. */
+export async function deleteUdhar(id: string): Promise<PortfolioData> {
+  const data = await readData();
+  const udhar = (data.udhar || []).filter((u) => u.id !== id);
+  const next: PortfolioData = { ...data, udhar };
   await writeData(next);
   return next;
 }

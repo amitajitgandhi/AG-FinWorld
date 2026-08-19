@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import {
   ASSET_CATEGORIES,
@@ -10,10 +10,12 @@ import {
   Member,
   MEMBERS,
   Category,
+  PortfolioData,
 } from '@/lib/types';
-import { apiSend } from '@/lib/useClient';
+import { apiGet, apiSend } from '@/lib/useClient';
 import { COMMON_BANK_INSTITUTIONS, PRIMARY_BANK_INSTITUTION } from '@/lib/constants';
 import { CATEGORY_STYLE } from '@/lib/categoryStyle';
+import { formatINR } from '@/lib/format';
 
 interface EntryFormProps {
   mode: 'add' | 'edit';
@@ -46,16 +48,35 @@ export default function EntryForm({ mode, initial }: EntryFormProps) {
   );
   const [investedDate, setInvestedDate] = useState(initial?.investedDate || '');
   const [notes, setNotes] = useState(initial?.notes || '');
+  const [weightGrams, setWeightGrams] = useState(
+    initial?.weightGrams !== undefined ? String(initial.weightGrams) : ''
+  );
+  const [goldPricePerGram, setGoldPricePerGram] = useState<number | undefined>(undefined);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   const categories = type === 'asset' ? ASSET_CATEGORIES : LIABILITY_CATEGORIES;
   const isFdOrBond = category === 'Fixed Deposit' || category === 'Bond';
   const isBankAccount = category === 'Bank Account';
+  const isGold = category === 'Gold';
   // A Fixed Deposit's "current value" is just a bookkeeping mirror of the
   // invested/principal amount until it matures (the real payout is tracked
   // separately via Maturity Amount), so don't make the user re-type it.
   const isFixedDeposit = category === 'Fixed Deposit';
+  // Only once a weight is actually entered do we take over Current Value —
+  // Gold entries without a weight keep working exactly as before (manual
+  // value), so existing holdings aren't forced to switch over.
+  const isWeightedGold = isGold && weightGrams !== '';
+
+  // Fetch the current global gold price (only needed to show a live
+  // preview / context note) once, when Gold is relevant.
+  useEffect(() => {
+    if (!isGold) return;
+    apiGet<{ data: PortfolioData }>('/api/data')
+      .then((res) => setGoldPricePerGram(res.data.settings?.goldPricePerGram))
+      .catch(() => {});
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isGold]);
 
   function handleTypeChange(next: EntryType) {
     setType(next);
@@ -76,8 +97,22 @@ export default function EntryForm({ mode, initial }: EntryFormProps) {
     e.preventDefault();
     setError(null);
 
+    let parsedWeight: number | undefined;
+    if (isGold && weightGrams !== '') {
+      parsedWeight = parseFloat(weightGrams);
+      if (Number.isNaN(parsedWeight)) {
+        setError('Weight must be a number');
+        return;
+      }
+    }
+
     let parsedCurrent: number;
-    if (isFixedDeposit && currentValue === '') {
+    if (isWeightedGold) {
+      // Server derives currentValue from weight * global gold price — send
+      // a best-effort local estimate (or 0 if no price is set yet) as a
+      // placeholder; it'll be overridden server-side once a price exists.
+      parsedCurrent = goldPricePerGram !== undefined ? (parsedWeight || 0) * goldPricePerGram : 0;
+    } else if (isFixedDeposit && currentValue === '') {
       // Default to the invested/principal value when left blank.
       const fallback = parseFloat(investedValue);
       if (Number.isNaN(fallback)) {
@@ -106,6 +141,7 @@ export default function EntryForm({ mode, initial }: EntryFormProps) {
       maturityAmount: maturityAmount !== '' ? parseFloat(maturityAmount) : undefined,
       investedDate: investedDate || undefined,
       notes: notes || undefined,
+      weightGrams: parsedWeight,
     };
 
     setSubmitting(true);
@@ -234,7 +270,36 @@ export default function EntryForm({ mode, initial }: EntryFormProps) {
         )}
       </div>
 
-      {!isFixedDeposit && (
+      {isGold && (
+        <div>
+          <label className="label" htmlFor="weightGrams">
+            Weight (grams) — optional
+          </label>
+          <input
+            id="weightGrams"
+            className="input"
+            type="number"
+            inputMode="decimal"
+            value={weightGrams}
+            onChange={(e) => setWeightGrams(e.target.value)}
+            placeholder="e.g. 50"
+          />
+          {weightGrams !== '' && (
+            <p className="mt-1 text-xs text-gray-400">
+              {goldPricePerGram !== undefined
+                ? `Current value = ${formatINR(parseFloat(weightGrams) * goldPricePerGram || 0)} at today's price of ${formatINR(goldPricePerGram)}/g. Updates automatically whenever the gold price is changed on the Insights page.`
+                : "No gold price set yet — set it on the Insights page so this entry's value can be calculated. It'll show as ₹0 until then."}
+            </p>
+          )}
+          {weightGrams === '' && (
+            <p className="mt-1 text-xs text-gray-400">
+              Leave blank to keep entering Current Value manually instead.
+            </p>
+          )}
+        </div>
+      )}
+
+      {!isFixedDeposit && !isWeightedGold && (
         <div>
           <label className="label" htmlFor="currentValue">
             Current Value (₹)
