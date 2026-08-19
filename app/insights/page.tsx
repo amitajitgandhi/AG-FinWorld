@@ -61,6 +61,11 @@ export default function InsightsPage() {
   const [goldPriceInput, setGoldPriceInput] = useState('');
   const [goldPriceBusy, setGoldPriceBusy] = useState(false);
   const [goldPriceMessage, setGoldPriceMessage] = useState<string | null>(null);
+  // In-app confirmation modal for snapshot deletion — window.confirm() is
+  // unreliable on some mobile browsers/installed PWAs (silently
+  // suppressed rather than shown), so this is a real UI element that's
+  // guaranteed to render instead of relying on the native dialog.
+  const [confirmDeleteSeq, setConfirmDeleteSeq] = useState<number | null>(null);
 
   function refetch() {
     return apiGet<{ data: PortfolioData; insights: Insights }>('/api/data')
@@ -142,8 +147,14 @@ export default function InsightsPage() {
     }
   }
 
-  async function handleDeleteSnapshot(seq: number) {
-    if (!confirm(`Delete Snapshot #${seq}? This cannot be undone.`)) return;
+  function handleDeleteSnapshot(seq: number) {
+    setConfirmDeleteSeq(seq);
+  }
+
+  async function confirmDeleteSnapshot() {
+    if (confirmDeleteSeq === null) return;
+    const seq = confirmDeleteSeq;
+    setConfirmDeleteSeq(null);
     setSnapshotBusy(true);
     try {
       await apiSend(`/api/snapshots/${seq}`, 'DELETE');
@@ -427,6 +438,31 @@ export default function InsightsPage() {
           ))}
         </ul>
       </section>
+
+      {confirmDeleteSeq !== null && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-4">
+          <div className="w-full max-w-sm rounded-xl bg-white p-4 shadow-xl">
+            <p className="font-semibold text-gray-900">Delete Snapshot #{confirmDeleteSeq}?</p>
+            <p className="mt-1 text-sm text-gray-500">This cannot be undone.</p>
+            <div className="mt-4 flex justify-end gap-2">
+              <button
+                type="button"
+                className="btn-secondary px-3 py-1.5 text-sm"
+                onClick={() => setConfirmDeleteSeq(null)}
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                className="rounded-lg bg-red-600 px-3 py-1.5 text-sm font-medium text-white"
+                onClick={confirmDeleteSnapshot}
+              >
+                Delete
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
