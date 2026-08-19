@@ -602,7 +602,7 @@
       "member": "Amit",
       "type": "asset",
       "category": "Bond",
-      "name": "TOPAZ Upmoney SAGE May'26 - 1Qty",
+      "name": "TOPAZ Upmoney SAGE",
       "institution": "GRIP",
       "currentValue": 76453.63,
       "investedValue": 76453.63,
@@ -610,7 +610,7 @@
       "maturityDate": "2027-04-01",
       "notes": "DEFAULTED: originally an amortizing monthly-principal+interest bond. Only 3 of the scheduled payments were actually made (25-Jul-25, 17-Sep-25, 10-Dec-25), totalling ₹14,263.66 of the ₹76,453.63 invested. No further payments have been received since Dec 2025; remaining scheduled dates through Apr 2027 are shown as pending/overdue. Current value kept at full invested cost (₹76,453.63) pending clarity on recovery — revisit and write down once resolved. Flagged as defaulted 17-Aug-2026.",
       "createdAt": "2026-08-15T00:00:00.000Z",
-      "updatedAt": "2026-08-17T00:00:00.000Z",
+      "updatedAt": "2026-08-19T13:32:43.718Z",
       "status": "active",
       "valueHistory": [
         {
