@@ -26,6 +26,29 @@ function historyChip(entry: Entry): { text: string; positive: boolean } | null {
   return { text: `${positive ? '▲' : '▼'} ${pctText} since last update`, positive };
 }
 
+/** Sums all coupon payments actually received so far for a Bond entry. */
+function totalReceivedForEntry(entry: Entry): number {
+  return (entry.coupons || [])
+    .filter((c) => c.status === 'received' && typeof c.receivedAmount === 'number')
+    .reduce((sum, c) => sum + (c.receivedAmount || 0), 0);
+}
+
+/** Earliest still-pending coupon for a Bond entry, flagged as overdue if its
+ * due date has already passed — an early warning for missed payments
+ * (exactly the kind of thing that's easy to miss once you're tracking many
+ * bonds at once). */
+function nextCouponForEntry(
+  entry: Entry
+): { dueDate: string; expectedAmount?: number; overdue: boolean } | null {
+  const pending = (entry.coupons || [])
+    .filter((c) => c.status === 'pending')
+    .sort((a, b) => a.dueDate.localeCompare(b.dueDate));
+  if (pending.length === 0) return null;
+  const next = pending[0];
+  const today = new Date().toISOString().slice(0, 10);
+  return { dueDate: next.dueDate, expectedAmount: next.expectedAmount, overdue: next.dueDate < today };
+}
+
 export default function MemberPage() {
   const params = useParams<{ member: string }>();
   const member = params.member as Member;
@@ -141,18 +164,48 @@ export default function MemberPage() {
                           <p className="font-semibold text-gray-900">
                             {formatINR(entry.investedValue ?? entry.currentValue)}
                           </p>
-                          {entry.maturityAmount !== undefined && (
+                          {entry.category === 'Bond' ? (
                             <>
-                              <p className="mt-1 text-xs text-gray-400">Maturity</p>
+                              <p className="mt-1 text-xs text-gray-400">Received so far</p>
                               <p className="text-sm font-semibold text-brand-700">
-                                {formatINR(entry.maturityAmount)}
+                                {formatINR(totalReceivedForEntry(entry))}
                               </p>
+                              {entry.maturityDate && (
+                                <p className="mt-1 text-xs text-gray-400">
+                                  Maturity {formatDate(entry.maturityDate)}
+                                </p>
+                              )}
+                              {(() => {
+                                const next = nextCouponForEntry(entry);
+                                if (!next) return null;
+                                return (
+                                  <p
+                                    className={`mt-1 text-xs ${
+                                      next.overdue ? 'font-semibold text-red-600' : 'text-gray-400'
+                                    }`}
+                                  >
+                                    {next.overdue ? '⚠ Overdue since' : 'Next coupon'} {formatDate(next.dueDate)}
+                                    {next.expectedAmount !== undefined ? ` · ${formatINR(next.expectedAmount)}` : ''}
+                                  </p>
+                                );
+                              })()}
                             </>
-                          )}
-                          {entry.maturityDate && (
-                            <p className="mt-1 text-xs text-gray-400">
-                              on {formatDate(entry.maturityDate)}
-                            </p>
+                          ) : (
+                            <>
+                              {entry.maturityAmount !== undefined && (
+                                <>
+                                  <p className="mt-1 text-xs text-gray-400">Maturity</p>
+                                  <p className="text-sm font-semibold text-brand-700">
+                                    {formatINR(entry.maturityAmount)}
+                                  </p>
+                                </>
+                              )}
+                              {entry.maturityDate && (
+                                <p className="mt-1 text-xs text-gray-400">
+                                  on {formatDate(entry.maturityDate)}
+                                </p>
+                              )}
+                            </>
                           )}
                         </>
                       ) : (

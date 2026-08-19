@@ -277,14 +277,26 @@ export default function EditEntryPage() {
           <p className="text-lg font-semibold text-gray-900">
             {formatINR(entry.investedValue ?? entry.currentValue)}
           </p>
-          {entry.maturityAmount !== undefined && (
+          {isBond ? (
             <>
-              <p className="mt-2 text-xs text-gray-400">Maturity</p>
-              <p className="text-lg font-semibold text-brand-700">{formatINR(entry.maturityAmount)}</p>
+              <p className="mt-2 text-xs text-gray-400">Received so far</p>
+              <p className="text-lg font-semibold text-brand-700">{formatINR(totalReceived)}</p>
+              {entry.maturityDate && (
+                <p className="mt-1 text-xs text-gray-400">Maturity date: {formatDate(entry.maturityDate)}</p>
+              )}
             </>
-          )}
-          {entry.maturityDate && (
-            <p className="mt-1 text-xs text-gray-400">Maturity date: {formatDate(entry.maturityDate)}</p>
+          ) : (
+            <>
+              {entry.maturityAmount !== undefined && (
+                <>
+                  <p className="mt-2 text-xs text-gray-400">Maturity</p>
+                  <p className="text-lg font-semibold text-brand-700">{formatINR(entry.maturityAmount)}</p>
+                </>
+              )}
+              {entry.maturityDate && (
+                <p className="mt-1 text-xs text-gray-400">Maturity date: {formatDate(entry.maturityDate)}</p>
+              )}
+            </>
           )}
         </section>
       )}
@@ -349,7 +361,9 @@ export default function EditEntryPage() {
               {(entry.coupons || [])
                 .slice()
                 .sort((a, b) => a.dueDate.localeCompare(b.dueDate))
-                .map((c) => (
+                .map((c) => {
+                  const isOverdue = c.status === 'pending' && c.dueDate < todayISODate();
+                  return (
                   <li key={c.id} className="rounded-lg border border-gray-100 p-2.5">
                     <div className="flex items-center justify-between">
                       <div>
@@ -363,10 +377,12 @@ export default function EditEntryPage() {
                           className={`rounded-full px-2 py-0.5 text-xs font-semibold ${
                             c.status === 'received'
                               ? 'bg-brand-100 text-brand-700'
-                              : 'bg-amber-100 text-amber-700'
+                              : isOverdue
+                                ? 'bg-red-100 text-red-700'
+                                : 'bg-amber-100 text-amber-700'
                           }`}
                         >
-                          {c.status === 'received' ? 'Received' : 'Pending'}
+                          {c.status === 'received' ? 'Received' : isOverdue ? '⚠ Overdue' : 'Pending'}
                         </span>
                         {c.status === 'received' && c.receivedAmount !== undefined && (
                           <p className="mt-1 text-xs text-gray-500">
@@ -548,7 +564,8 @@ export default function EditEntryPage() {
                       </div>
                     )}
                   </li>
-                ))}
+                  );
+                })}
             </ul>
           )}
 
