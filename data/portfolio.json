@@ -295,7 +295,7 @@
       "member": "Amit",
       "type": "asset",
       "category": "Bond",
-      "name": "LOANX MONEYVIEW",
+      "name": "TOPAZ LOANX MONEYVIEW",
       "institution": "GRIP",
       "currentValue": 98490.7,
       "investedValue": 98490.7,
@@ -304,7 +304,7 @@
       "maturityAmount": 13900,
       "notes": "ISIN INE2V4Q15027, 100000 units. Real coupon history confirmed 17-Aug-2026.",
       "createdAt": "2026-08-15T00:00:00.000Z",
-      "updatedAt": "2026-08-17T00:00:00.000Z",
+      "updatedAt": "2026-08-19T13:32:29.240Z",
       "status": "active",
       "valueHistory": [
         {
