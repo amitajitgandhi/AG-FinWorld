@@ -21,6 +21,7 @@ import { formatINR, formatPct, formatDate } from '@/lib/format';
 import { Insights } from '@/lib/portfolio';
 import { Category, PortfolioData } from '@/lib/types';
 import { CATEGORY_STYLE } from '@/lib/categoryStyle';
+import { exportPortfolioPdf } from '@/lib/exportPdf';
 import Loading from '@/components/Loading';
 
 function formatDateTime(iso: string): string {
@@ -56,6 +57,7 @@ export default function InsightsPage() {
   const [error, setError] = useState<string | null>(null);
   const [snapshotBusy, setSnapshotBusy] = useState(false);
   const [snapshotMessage, setSnapshotMessage] = useState<string | null>(null);
+  const [pdfBusy, setPdfBusy] = useState(false);
 
   function refetch() {
     return apiGet<{ data: PortfolioData; insights: Insights }>('/api/data')
@@ -85,6 +87,18 @@ export default function InsightsPage() {
     }
   }
 
+  async function handleExportPdf() {
+    if (!data || !insights) return;
+    setPdfBusy(true);
+    try {
+      exportPortfolioPdf(data, insights);
+    } catch (err) {
+      setError((err as Error).message);
+    } finally {
+      setPdfBusy(false);
+    }
+  }
+
   async function handleDeleteSnapshot(seq: number) {
     if (!confirm(`Delete Snapshot #${seq}? This cannot be undone.`)) return;
     setSnapshotBusy(true);
@@ -101,8 +115,10 @@ export default function InsightsPage() {
   if (error) return <p className="py-10 text-center text-red-600">{error}</p>;
   if (!insights || !data) return <Loading />;
 
-  const manualSnapshots = [...data.manualSnapshots].sort((a, b) => b.seq - a.seq);
-  const snapshotTrendData = [...data.manualSnapshots]
+  // Older data files (from before this feature existed) may not have this
+  // field at all — fall back to an empty array instead of crashing.
+  const manualSnapshots = [...(data.manualSnapshots || [])].sort((a, b) => b.seq - a.seq);
+  const snapshotTrendData = [...(data.manualSnapshots || [])]
     .sort((a, b) => a.seq - b.seq)
     .map((s) => ({ label: `#${s.seq}`, netWorth: s.netWorth }));
 
@@ -118,7 +134,17 @@ export default function InsightsPage() {
 
   return (
     <div className="space-y-6 pb-8">
-      <h1 className="text-lg font-bold">Insights</h1>
+      <div className="flex items-center justify-between gap-2">
+        <h1 className="text-lg font-bold">Insights</h1>
+        <button
+          type="button"
+          onClick={handleExportPdf}
+          disabled={pdfBusy}
+          className="btn-secondary px-3 py-1.5 text-xs"
+        >
+          {pdfBusy ? 'Exporting...' : '📄 Export PDF'}
+        </button>
+      </div>
 
       <section className="card">
         <div className="flex items-center justify-between gap-2">

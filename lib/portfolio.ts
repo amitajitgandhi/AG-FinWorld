@@ -384,8 +384,14 @@ export function takeSnapshot(data: PortfolioData): PortfolioData {
     ...(e.investedValue !== undefined ? { investedValue: e.investedValue } : {}),
   }));
 
+  // Older data files (from before this feature existed) won't have these
+  // fields at all, which used to crash with "is not iterable" — always
+  // fall back to safe defaults instead of assuming they're present.
+  const existingSnapshots = data.manualSnapshots || [];
+  const nextSeq = data.nextSnapshotSeq ?? 1;
+
   const snapshot: ManualSnapshot = {
-    seq: data.nextSnapshotSeq,
+    seq: nextSeq,
     takenAt: new Date().toISOString(),
     totalAssets: base.totalAssets,
     totalLiabilities: base.totalLiabilities,
@@ -397,8 +403,8 @@ export function takeSnapshot(data: PortfolioData): PortfolioData {
 
   return {
     ...data,
-    manualSnapshots: [...data.manualSnapshots, snapshot],
-    nextSnapshotSeq: data.nextSnapshotSeq + 1,
+    manualSnapshots: [...existingSnapshots, snapshot],
+    nextSnapshotSeq: nextSeq + 1,
   };
 }
 
@@ -407,7 +413,7 @@ export function takeSnapshot(data: PortfolioData): PortfolioData {
 export function deleteSnapshot(data: PortfolioData, seq: number): PortfolioData {
   return {
     ...data,
-    manualSnapshots: data.manualSnapshots.filter((s) => s.seq !== seq),
+    manualSnapshots: (data.manualSnapshots || []).filter((s) => s.seq !== seq),
   };
 }
 

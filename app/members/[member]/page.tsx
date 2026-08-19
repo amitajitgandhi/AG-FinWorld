@@ -137,8 +137,88 @@ export default function MemberPage() {
             <div className="space-y-2">
               {entries.map((entry) => {
                 const style = CATEGORY_STYLE[entry.category];
-                const isFdOrBond = entry.category === 'Fixed Deposit' || entry.category === 'Bond';
                 const chip = historyChip(entry);
+
+                // Bond entries get a compact 4-column stat grid instead of a
+                // tall right-aligned stack, so cards stay short even with
+                // invested/received/next-coupon/maturity all shown at once.
+                // Fixed Deposit and every other category's layout below is
+                // unchanged.
+                if (entry.category === 'Bond') {
+                  const next = nextCouponForEntry(entry);
+                  return (
+                    <Link
+                      key={entry.id}
+                      href={`/entries/${entry.id}/edit`}
+                      className="card flex flex-col gap-3"
+                    >
+                      <div className="flex items-center justify-between gap-3">
+                        <div className="flex items-center gap-3">
+                          <span
+                            className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-base ${style.bg}`}
+                          >
+                            {style.icon}
+                          </span>
+                          <div>
+                            <p className="font-medium">{entry.name}</p>
+                            {entry.institution && <p className="text-xs text-gray-400">{entry.institution}</p>}
+                            <p className="text-xs text-gray-400">Updated {formatDate(entry.updatedAt)}</p>
+                          </div>
+                        </div>
+                        <span className="shrink-0 text-gray-300">›</span>
+                      </div>
+
+                      <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+                        <div>
+                          <p className="text-[10px] uppercase tracking-wide text-gray-400">Invested</p>
+                          <p className="text-sm font-semibold text-gray-900">
+                            {formatINR(entry.investedValue ?? entry.currentValue)}
+                          </p>
+                        </div>
+                        <div>
+                          <p className="text-[10px] uppercase tracking-wide text-gray-400">Received</p>
+                          <p className="text-sm font-semibold text-brand-700">
+                            {formatINR(totalReceivedForEntry(entry))}
+                          </p>
+                        </div>
+                        <div>
+                          <p className="text-[10px] uppercase tracking-wide text-gray-400">Next coupon</p>
+                          {next ? (
+                            <p
+                              className={`text-sm font-semibold ${
+                                next.overdue ? 'text-red-600' : 'text-gray-900'
+                              }`}
+                            >
+                              {next.overdue ? '⚠ ' : ''}
+                              {formatDate(next.dueDate)}
+                              {next.expectedAmount !== undefined ? ` · ${formatINR(next.expectedAmount)}` : ''}
+                            </p>
+                          ) : (
+                            <p className="text-sm text-gray-400">—</p>
+                          )}
+                        </div>
+                        <div>
+                          <p className="text-[10px] uppercase tracking-wide text-gray-400">Maturity</p>
+                          <p className="text-sm font-semibold text-gray-900">
+                            {entry.maturityDate ? formatDate(entry.maturityDate) : '—'}
+                          </p>
+                        </div>
+                      </div>
+
+                      {chip && (
+                        <p
+                          className={`inline-block w-fit rounded-full px-2 py-0.5 text-[11px] font-semibold ${
+                            chip.positive ? 'bg-brand-50 text-brand-700' : 'bg-red-50 text-red-600'
+                          }`}
+                        >
+                          {chip.text}
+                        </p>
+                      )}
+                    </Link>
+                  );
+                }
+
+                const isFd = entry.category === 'Fixed Deposit';
                 return (
                   <Link
                     key={entry.id}
@@ -158,54 +238,22 @@ export default function MemberPage() {
                       </div>
                     </div>
                     <div className="text-right">
-                      {isFdOrBond ? (
+                      {isFd ? (
                         <>
                           <p className="text-xs text-gray-400">Invested</p>
                           <p className="font-semibold text-gray-900">
                             {formatINR(entry.investedValue ?? entry.currentValue)}
                           </p>
-                          {entry.category === 'Bond' ? (
+                          {entry.maturityAmount !== undefined && (
                             <>
-                              <p className="mt-1 text-xs text-gray-400">Received so far</p>
+                              <p className="mt-1 text-xs text-gray-400">Maturity</p>
                               <p className="text-sm font-semibold text-brand-700">
-                                {formatINR(totalReceivedForEntry(entry))}
+                                {formatINR(entry.maturityAmount)}
                               </p>
-                              {entry.maturityDate && (
-                                <p className="mt-1 text-xs text-gray-400">
-                                  Maturity {formatDate(entry.maturityDate)}
-                                </p>
-                              )}
-                              {(() => {
-                                const next = nextCouponForEntry(entry);
-                                if (!next) return null;
-                                return (
-                                  <p
-                                    className={`mt-1 text-xs ${
-                                      next.overdue ? 'font-semibold text-red-600' : 'text-gray-400'
-                                    }`}
-                                  >
-                                    {next.overdue ? '⚠ Overdue since' : 'Next coupon'} {formatDate(next.dueDate)}
-                                    {next.expectedAmount !== undefined ? ` · ${formatINR(next.expectedAmount)}` : ''}
-                                  </p>
-                                );
-                              })()}
                             </>
-                          ) : (
-                            <>
-                              {entry.maturityAmount !== undefined && (
-                                <>
-                                  <p className="mt-1 text-xs text-gray-400">Maturity</p>
-                                  <p className="text-sm font-semibold text-brand-700">
-                                    {formatINR(entry.maturityAmount)}
-                                  </p>
-                                </>
-                              )}
-                              {entry.maturityDate && (
-                                <p className="mt-1 text-xs text-gray-400">
-                                  on {formatDate(entry.maturityDate)}
-                                </p>
-                              )}
-                            </>
+                          )}
+                          {entry.maturityDate && (
+                            <p className="mt-1 text-xs text-gray-400">on {formatDate(entry.maturityDate)}</p>
                           )}
                         </>
                       ) : (
