@@ -126,7 +126,7 @@
       "member": "Amit",
       "type": "asset",
       "category": "Bond",
-      "name": "URGO CAPITAL Oct'26 - 10Qty",
+      "name": "URGO CAPITAL",
       "institution": "GRIP",
       "currentValue": 9969.27,
       "investedValue": 9969.27,
@@ -135,7 +135,7 @@
       "maturityAmount": 10084.2,
       "notes": "ISIN INE583D07521, 10 units. Real coupon history confirmed 17-Aug-2026.",
       "createdAt": "2026-08-15T00:00:00.000Z",
-      "updatedAt": "2026-08-17T00:00:00.000Z",
+      "updatedAt": "2026-08-19T13:32:17.316Z",
       "status": "active",
       "valueHistory": [
         {
