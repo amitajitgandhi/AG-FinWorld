@@ -1271,6 +1271,26 @@
           "investedValue": 93000
         }
       ]
+    },
+    {
+      "member": "Amit",
+      "type": "asset",
+      "category": "Bank Account",
+      "name": "SBI Home Loan",
+      "institution": "HDFC Bank",
+      "currentValue": 1899211,
+      "investedValue": 1899208,
+      "status": "active",
+      "id": "e_1787146969686_8k9hol0",
+      "createdAt": "2026-08-19T13:42:49.686Z",
+      "updatedAt": "2026-08-19T13:42:49.686Z",
+      "valueHistory": [
+        {
+          "date": "2026-08-19",
+          "currentValue": 1899211,
+          "investedValue": 1899208
+        }
+      ]
     }
   ],
   "snapshots": [
