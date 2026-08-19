@@ -6,11 +6,18 @@
       "type": "asset",
       "category": "Mutual Fund",
       "name": "Mutual Fund Portfolio",
-      "currentValue": 2931358,
-      "investedValue": 2196893,
+      "currentValue": 3005860,
+      "investedValue": 2297001,
       "createdAt": "2026-08-13T00:00:00.000Z",
-      "updatedAt": "2026-08-14T21:26:48.465Z",
-      "status": "active"
+      "updatedAt": "2026-08-19T11:35:08.727Z",
+      "status": "active",
+      "valueHistory": [
+        {
+          "date": "2026-08-19",
+          "currentValue": 3005860,
+          "investedValue": 2297001
+        }
+      ]
     },
     {
       "id": "e2",
@@ -281,7 +288,7 @@
       "investedValue": 98490.7,
       "investedDate": "2026-06-24",
       "maturityDate": "2027-05-20",
-      "maturityAmount": 13900.0,
+      "maturityAmount": 13900,
       "notes": "ISIN INE2V4Q15027, 100000 units. Real coupon history confirmed 17-Aug-2026.",
       "createdAt": "2026-08-15T00:00:00.000Z",
       "updatedAt": "2026-08-17T00:00:00.000Z",
@@ -365,7 +372,7 @@
       "investedValue": 100698.76,
       "investedDate": "2026-05-19",
       "maturityDate": "2027-10-24",
-      "maturityAmount": 100842.0,
+      "maturityAmount": 100842,
       "notes": "ISIN INE583D07588, 100 units. Real coupon history confirmed 17-Aug-2026.",
       "createdAt": "2026-08-15T00:00:00.000Z",
       "updatedAt": "2026-08-17T00:00:00.000Z",
@@ -924,7 +931,7 @@
       "investedValue": 196280.4,
       "investedDate": "2025-06-24",
       "maturityDate": "2027-05-20",
-      "maturityAmount": 27800.0,
+      "maturityAmount": 27800,
       "notes": "ISIN INE2V4Q15027, 200000 units. Real coupon history confirmed 17-Aug-2026.",
       "createdAt": "2026-08-15T00:00:00.000Z",
       "updatedAt": "2026-08-17T00:00:00.000Z",
