@@ -225,7 +225,7 @@ export default function MemberPage() {
                         <span className="shrink-0 text-gray-300">›</span>
                       </div>
 
-                      <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+                      <div className="grid grid-cols-2 gap-2 pl-12 sm:grid-cols-4">
                         <div>
                           <p className="text-[10px] uppercase tracking-wide text-gray-400">Invested</p>
                           <p className="text-sm font-semibold text-gray-900">
@@ -264,7 +264,7 @@ export default function MemberPage() {
 
                       {chip && (
                         <p
-                          className={`inline-block w-fit rounded-full px-2 py-0.5 text-[11px] font-semibold ${
+                          className={`ml-12 inline-block w-fit rounded-full px-2 py-0.5 text-[11px] font-semibold ${
                             chip.positive ? 'bg-brand-50 text-brand-700' : 'bg-red-50 text-red-600'
                           }`}
                         >
@@ -275,7 +275,70 @@ export default function MemberPage() {
                   );
                 }
 
-                const isFd = entry.category === 'Fixed Deposit';
+                if (entry.category === 'Fixed Deposit') {
+                  return (
+                    <Link
+                      key={entry.id}
+                      href={`/entries/${entry.id}/edit`}
+                      className="card flex flex-col gap-3"
+                    >
+                      <div className="flex items-center justify-between gap-3">
+                        <div className="flex items-center gap-3">
+                          <span
+                            className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-base ${style.bg}`}
+                          >
+                            {style.icon}
+                          </span>
+                          <div>
+                            <p className="font-medium">
+                              {entry.name}
+                              {member === 'All' && (
+                                <span className="ml-1.5 rounded-full bg-gray-100 px-1.5 py-0.5 text-[10px] font-medium text-gray-500">
+                                  {entry.member}
+                                </span>
+                              )}
+                            </p>
+                            {entry.institution && <p className="text-xs text-gray-400">{entry.institution}</p>}
+                            <p className="text-xs text-gray-400">Updated {formatDate(entry.updatedAt)}</p>
+                          </div>
+                        </div>
+                        <span className="shrink-0 text-gray-300">›</span>
+                      </div>
+
+                      <div className="grid grid-cols-3 gap-2 pl-12">
+                        <div>
+                          <p className="text-[10px] uppercase tracking-wide text-gray-400">Invested</p>
+                          <p className="text-sm font-semibold text-gray-900">
+                            {formatINR(entry.investedValue ?? entry.currentValue)}
+                          </p>
+                        </div>
+                        <div>
+                          <p className="text-[10px] uppercase tracking-wide text-gray-400">Maturity Amt</p>
+                          <p className="text-sm font-semibold text-brand-700">
+                            {entry.maturityAmount !== undefined ? formatINR(entry.maturityAmount) : '—'}
+                          </p>
+                        </div>
+                        <div>
+                          <p className="text-[10px] uppercase tracking-wide text-gray-400">Maturity</p>
+                          <p className="text-sm font-semibold text-gray-900">
+                            {entry.maturityDate ? formatDate(entry.maturityDate) : '—'}
+                          </p>
+                        </div>
+                      </div>
+
+                      {chip && (
+                        <p
+                          className={`ml-12 inline-block w-fit rounded-full px-2 py-0.5 text-[11px] font-semibold ${
+                            chip.positive ? 'bg-brand-50 text-brand-700' : 'bg-red-50 text-red-600'
+                          }`}
+                        >
+                          {chip.text}
+                        </p>
+                      )}
+                    </Link>
+                  );
+                }
+
                 return (
                   <Link
                     key={entry.id}
@@ -289,43 +352,28 @@ export default function MemberPage() {
                         {style.icon}
                       </span>
                       <div>
-                        <p className="font-medium">{entry.name}</p>
+                        <p className="font-medium">
+                          {entry.name}
+                          {member === 'All' && (
+                            <span className="ml-1.5 rounded-full bg-gray-100 px-1.5 py-0.5 text-[10px] font-medium text-gray-500">
+                              {entry.member}
+                            </span>
+                          )}
+                        </p>
                         {entry.institution && <p className="text-xs text-gray-400">{entry.institution}</p>}
                         <p className="text-xs text-gray-400">Updated {formatDate(entry.updatedAt)}</p>
                       </div>
                     </div>
                     <div className="text-right">
-                      {isFd ? (
-                        <>
-                          <p className="text-xs text-gray-400">Invested</p>
-                          <p className="font-semibold text-gray-900">
-                            {formatINR(entry.investedValue ?? entry.currentValue)}
-                          </p>
-                          {entry.maturityAmount !== undefined && (
-                            <>
-                              <p className="mt-1 text-xs text-gray-400">Maturity</p>
-                              <p className="text-sm font-semibold text-brand-700">
-                                {formatINR(entry.maturityAmount)}
-                              </p>
-                            </>
-                          )}
-                          {entry.maturityDate && (
-                            <p className="mt-1 text-xs text-gray-400">on {formatDate(entry.maturityDate)}</p>
-                          )}
-                        </>
-                      ) : (
-                        <>
-                          <p
-                            className={`font-semibold ${
-                              entry.type === 'liability' ? 'text-red-600' : 'text-gray-900'
-                            }`}
-                          >
-                            {formatINR(entry.currentValue)}
-                          </p>
-                          {entry.investedValue !== undefined && (
-                            <p className="text-xs text-gray-400">Invested {formatINR(entry.investedValue)}</p>
-                          )}
-                        </>
+                      <p
+                        className={`font-semibold ${
+                          entry.type === 'liability' ? 'text-red-600' : 'text-gray-900'
+                        }`}
+                      >
+                        {formatINR(entry.currentValue)}
+                      </p>
+                      {entry.investedValue !== undefined && (
+                        <p className="text-xs text-gray-400">Invested {formatINR(entry.investedValue)}</p>
                       )}
                       {chip && (
                         <p

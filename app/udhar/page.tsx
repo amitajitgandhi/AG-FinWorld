@@ -16,12 +16,32 @@ export default function UdharPage() {
   const [data, setData] = useState<PortfolioData | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [showForm, setShowForm] = useState(false);
+  const [editingId, setEditingId] = useState<string | null>(null);
   const [name, setName] = useState('');
   const [amount, setAmount] = useState('');
   const [dueDate, setDueDate] = useState('');
   const [notes, setNotes] = useState('');
   const [busy, setBusy] = useState(false);
   const [formError, setFormError] = useState<string | null>(null);
+
+  function resetForm() {
+    setEditingId(null);
+    setName('');
+    setAmount('');
+    setDueDate('');
+    setNotes('');
+    setFormError(null);
+  }
+
+  function startEdit(u: UdharEntry) {
+    setEditingId(u.id);
+    setName(u.name);
+    setAmount(String(u.amount));
+    setDueDate(u.dueDate || '');
+    setNotes(u.notes || '');
+    setFormError(null);
+    setShowForm(true);
+  }
 
   function refetch() {
     return apiGet<{ data: PortfolioData }>('/api/data')
@@ -42,7 +62,7 @@ export default function UdharPage() {
   });
   const total = udhar.reduce((s, u) => s + u.amount, 0);
 
-  async function handleAdd(e: React.FormEvent) {
+  async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setFormError(null);
     const parsedAmount = parseFloat(amount);
@@ -56,17 +76,19 @@ export default function UdharPage() {
     }
     setBusy(true);
     try {
-      await apiSend('/api/udhar', 'POST', {
+      const payload = {
         name: name.trim(),
         amount: parsedAmount,
         dueDate: dueDate || undefined,
         notes: notes.trim() || undefined,
-      });
+      };
+      if (editingId) {
+        await apiSend(`/api/udhar/${editingId}`, 'PUT', payload);
+      } else {
+        await apiSend('/api/udhar', 'POST', payload);
+      }
       await refetch();
-      setName('');
-      setAmount('');
-      setDueDate('');
-      setNotes('');
+      resetForm();
       setShowForm(false);
     } catch (err) {
       setFormError((err as Error).message);
@@ -98,7 +120,14 @@ export default function UdharPage() {
         <button
           type="button"
           className="btn-primary px-3 py-1.5 text-sm"
-          onClick={() => setShowForm((v) => !v)}
+          onClick={() => {
+            if (showForm) {
+              resetForm();
+              setShowForm(false);
+            } else {
+              setShowForm(true);
+            }
+          }}
         >
           {showForm ? 'Cancel' : '+ Add'}
         </button>
@@ -109,7 +138,8 @@ export default function UdharPage() {
       </p>
 
       {showForm && (
-        <form onSubmit={handleAdd} className="card space-y-3">
+        <form onSubmit={handleSubmit} className="card space-y-3">
+          <p className="text-sm font-semibold text-gray-600">{editingId ? 'Edit Udhar' : 'New Udhar'}</p>
           <div>
             <label className="label" htmlFor="udhar-name">
               Name
@@ -163,7 +193,7 @@ export default function UdharPage() {
           </div>
           {formError && <p className="text-xs text-red-600">{formError}</p>}
           <button type="submit" className="btn-primary w-full py-2" disabled={busy}>
-            {busy ? 'Saving...' : 'Save'}
+            {busy ? 'Saving...' : editingId ? 'Save changes' : 'Save'}
           </button>
         </form>
       )}
@@ -194,8 +224,16 @@ export default function UdharPage() {
                 )}
                 {u.notes && <p className="mt-0.5 text-xs text-gray-400">{u.notes}</p>}
               </div>
-              <div className="flex shrink-0 items-center gap-3">
+              <div className="flex shrink-0 items-center gap-2">
                 <span className="font-semibold text-gray-900">{formatINR(u.amount)}</span>
+                <button
+                  type="button"
+                  className="text-xs font-semibold text-gray-500"
+                  disabled={busy}
+                  onClick={() => startEdit(u)}
+                >
+                  Edit
+                </button>
                 <button
                   type="button"
                   className="btn-secondary px-2.5 py-1 text-xs"

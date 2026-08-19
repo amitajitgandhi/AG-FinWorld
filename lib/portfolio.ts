@@ -296,6 +296,24 @@ export async function addUdhar(
   return next;
 }
 
+export async function updateUdhar(
+  id: string,
+  updates: Partial<Omit<UdharEntry, 'id' | 'createdAt'>>
+): Promise<PortfolioData> {
+  const data = await readData();
+  const udhar = data.udhar || [];
+  const idx = udhar.findIndex((u) => u.id === id);
+  if (idx === -1) {
+    throw new Error('Udhar entry not found');
+  }
+  const updated: UdharEntry = { ...udhar[idx], ...updates };
+  const nextUdhar = [...udhar];
+  nextUdhar[idx] = updated;
+  const next: PortfolioData = { ...data, udhar: nextUdhar };
+  await writeData(next);
+  return next;
+}
+
 /** "Received" is modeled as deletion — there's no separate collected/
  * pending status to track once the money's back. */
 export async function deleteUdhar(id: string): Promise<PortfolioData> {
