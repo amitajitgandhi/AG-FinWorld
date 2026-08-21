@@ -1297,26 +1297,6 @@
           "investedValue": 1899208
         }
       ]
-    },
-    {
-      "member": "Amit",
-      "type": "asset",
-      "category": "Bond",
-      "name": "Mufin Green",
-      "institution": "Bond",
-      "currentValue": 198872,
-      "investedValue": 198872,
-      "status": "active",
-      "id": "e_1787318875109_brm0p1s",
-      "createdAt": "2026-08-21T13:27:55.109Z",
-      "updatedAt": "2026-08-21T13:27:55.109Z",
-      "valueHistory": [
-        {
-          "date": "2026-08-21",
-          "currentValue": 198872,
-          "investedValue": 198872
-        }
-      ]
     }
   ],
   "snapshots": [
