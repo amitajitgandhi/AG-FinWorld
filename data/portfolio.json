@@ -1309,12 +1309,20 @@
       "status": "active",
       "id": "e_1787318965807_2xwvmri",
       "createdAt": "2026-08-21T13:29:25.807Z",
-      "updatedAt": "2026-08-21T13:29:25.807Z",
+      "updatedAt": "2026-08-21T13:33:40.791Z",
       "valueHistory": [
         {
           "date": "2026-08-21",
           "currentValue": 198872,
           "investedValue": 198872
+        }
+      ],
+      "coupons": [
+        {
+          "id": "c_1787319220279_ujmnd0d",
+          "dueDate": "2026-10-07",
+          "expectedAmount": 1800,
+          "status": "pending"
         }
       ]
     }
