@@ -764,7 +764,7 @@
       "maturityAmount": 50435.6,
       "notes": "ISIN INE342T07569, 5 units. Real coupon history confirmed 17-Aug-2026.",
       "createdAt": "2026-08-15T00:00:00.000Z",
-      "updatedAt": "2026-08-17T00:00:00.000Z",
+      "updatedAt": "2026-08-21T14:16:39.030Z",
       "status": "active",
       "valueHistory": [
         {
@@ -905,7 +905,9 @@
         {
           "id": "e41-c17",
           "dueDate": "2026-08-20",
-          "status": "pending"
+          "status": "received",
+          "receivedDate": "2026-08-21",
+          "receivedAmount": 406
         },
         {
           "id": "e41-c18",
