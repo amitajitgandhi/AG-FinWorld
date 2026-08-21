@@ -1297,6 +1297,26 @@
           "investedValue": 1899208
         }
       ]
+    },
+    {
+      "member": "Rashmi",
+      "type": "asset",
+      "category": "Bond",
+      "name": "Mufin Green",
+      "institution": "Bond",
+      "currentValue": 198872,
+      "investedValue": 198872,
+      "status": "active",
+      "id": "e_1787318965807_2xwvmri",
+      "createdAt": "2026-08-21T13:29:25.807Z",
+      "updatedAt": "2026-08-21T13:29:25.807Z",
+      "valueHistory": [
+        {
+          "date": "2026-08-21",
+          "currentValue": 198872,
+          "investedValue": 198872
+        }
+      ]
     }
   ],
   "snapshots": [
