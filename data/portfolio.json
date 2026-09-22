@@ -1331,6 +1331,25 @@
           "status": "pending"
         }
       ]
+    },
+    {
+      "member": "Rashmi",
+      "type": "asset",
+      "category": "Bond",
+      "name": "Creadable A1",
+      "institution": "Grip",
+      "currentValue": 204249,
+      "maturityDate": "2027-06-30",
+      "status": "active",
+      "id": "e_1790070797478_78noowk",
+      "createdAt": "2026-09-22T09:53:17.478Z",
+      "updatedAt": "2026-09-22T09:53:17.478Z",
+      "valueHistory": [
+        {
+          "date": "2026-09-22",
+          "currentValue": 204249
+        }
+      ]
     }
   ],
   "snapshots": [
