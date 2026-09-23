@@ -397,7 +397,7 @@
       "maturityAmount": 100842,
       "notes": "ISIN INE583D07588, 100 units. Real coupon history confirmed 17-Aug-2026.",
       "createdAt": "2026-08-15T00:00:00.000Z",
-      "updatedAt": "2026-08-21T14:08:05.667Z",
+      "updatedAt": "2026-09-23T08:45:12.632Z",
       "status": "active",
       "valueHistory": [
         {
@@ -425,7 +425,9 @@
         {
           "id": "e38-c3",
           "dueDate": "2026-09-22",
-          "status": "pending"
+          "status": "received",
+          "receivedDate": "2026-09-22",
+          "receivedAmount": 783.9
         },
         {
           "id": "e38-c4",
