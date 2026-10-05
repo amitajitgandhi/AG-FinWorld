@@ -53,15 +53,15 @@
       "id": "e3",
       "member": "Amit",
       "type": "liability",
-      "category": "Personal Loan",
-      "name": "SBI Loan @ 9.8%",
+      "category": "Home Loan",
+      "name": "SBI Loan @ 8.55%",
       "institution": "SBI",
       "currentValue": 1883490,
       "investedValue": 2500000,
       "interestRate": 8.55,
       "notes": "Home Loan",
       "createdAt": "2026-08-13T00:00:00.000Z",
-      "updatedAt": "2026-10-05T20:02:33.168Z",
+      "updatedAt": "2026-10-05T20:33:40.811Z",
       "status": "active",
       "valueHistory": [
         {
