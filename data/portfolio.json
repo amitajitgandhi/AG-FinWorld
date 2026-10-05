@@ -760,10 +760,10 @@
       "type": "asset",
       "category": "Stocks",
       "name": "Shares",
-      "currentValue": 217100,
-      "investedValue": 144700,
+      "currentValue": 167334,
+      "investedValue": 101016,
       "createdAt": "2026-08-13T00:00:00.000Z",
-      "updatedAt": "2026-09-22T09:57:46.348Z",
+      "updatedAt": "2026-10-05T20:18:41.019Z",
       "status": "active",
       "institution": "Kite",
       "valueHistory": [
@@ -776,6 +776,11 @@
           "date": "2026-09-22",
           "currentValue": 217100,
           "investedValue": 144700
+        },
+        {
+          "date": "2026-10-05",
+          "currentValue": 167334,
+          "investedValue": 101016
         }
       ]
     },
