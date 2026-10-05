@@ -741,16 +741,21 @@
       "type": "asset",
       "category": "Mutual Fund",
       "name": "Mutual Fund Portfolio",
-      "currentValue": 855010,
-      "investedValue": 785100,
+      "currentValue": 920855,
+      "investedValue": 895056,
       "createdAt": "2026-08-13T00:00:00.000Z",
-      "updatedAt": "2026-08-19T11:35:52.402Z",
+      "updatedAt": "2026-10-05T20:21:03.373Z",
       "status": "active",
       "valueHistory": [
         {
           "date": "2026-08-19",
           "currentValue": 855010,
           "investedValue": 785100
+        },
+        {
+          "date": "2026-10-05",
+          "currentValue": 920855,
+          "investedValue": 895056
         }
       ]
     },
