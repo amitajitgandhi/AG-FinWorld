@@ -1312,17 +1312,22 @@
       "category": "Bank Account",
       "name": "SBI Home Loan",
       "institution": "HDFC Bank",
-      "currentValue": 1899211,
-      "investedValue": 1899208,
+      "currentValue": 1883490,
+      "investedValue": 1883490,
       "status": "active",
       "id": "e_1787146969686_8k9hol0",
       "createdAt": "2026-08-19T13:42:49.686Z",
-      "updatedAt": "2026-08-19T13:42:49.686Z",
+      "updatedAt": "2026-10-05T20:04:10.071Z",
       "valueHistory": [
         {
           "date": "2026-08-19",
           "currentValue": 1899211,
           "investedValue": 1899208
+        },
+        {
+          "date": "2026-10-05",
+          "currentValue": 1883490,
+          "investedValue": 1883490
         }
       ]
     },
