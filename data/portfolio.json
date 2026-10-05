@@ -1154,14 +1154,21 @@
       "name": "Mirajgaon FD #1",
       "institution": "Mirajgaon",
       "currentValue": 59951,
-      "investedValue": 59951,
+      "investedValue": 65946,
       "interestRate": 10,
-      "maturityDate": "2026-08-14",
-      "maturityAmount": 65946,
+      "maturityDate": "2027-08-14",
+      "maturityAmount": 72210,
       "notes": "Invested 14/8/2025. Maturity amount ₹65,946 on 14/8/2026.",
       "createdAt": "2025-08-14T00:00:00.000Z",
-      "updatedAt": "2026-08-13T00:00:00.000Z",
-      "status": "active"
+      "updatedAt": "2026-10-05T20:26:23.183Z",
+      "status": "active",
+      "valueHistory": [
+        {
+          "date": "2026-10-05",
+          "currentValue": 59951,
+          "investedValue": 65946
+        }
+      ]
     },
     {
       "id": "e26",
