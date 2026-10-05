@@ -1297,26 +1297,6 @@
     {
       "member": "Amit",
       "type": "asset",
-      "category": "Stocks",
-      "name": "NICE",
-      "institution": "Morgan Stanley",
-      "currentValue": 125000,
-      "investedValue": 93000,
-      "status": "active",
-      "id": "e_1786745981428_esz70dh",
-      "createdAt": "2026-08-14T22:19:41.428Z",
-      "updatedAt": "2026-08-19T11:43:40.102Z",
-      "valueHistory": [
-        {
-          "date": "2026-08-19",
-          "currentValue": 125000,
-          "investedValue": 93000
-        }
-      ]
-    },
-    {
-      "member": "Amit",
-      "type": "asset",
       "category": "Bank Account",
       "name": "SBI Home Loan",
       "institution": "HDFC Bank",
