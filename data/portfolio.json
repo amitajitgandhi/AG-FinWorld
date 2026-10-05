@@ -786,9 +786,9 @@
       "category": "Bank Account",
       "name": "Savings Account",
       "institution": "HDFC Bank",
-      "currentValue": 331690,
+      "currentValue": 253465,
       "createdAt": "2026-08-13T00:00:00.000Z",
-      "updatedAt": "2026-09-22T09:55:51.036Z",
+      "updatedAt": "2026-10-05T20:14:48.580Z",
       "status": "active",
       "valueHistory": [
         {
@@ -798,6 +798,10 @@
         {
           "date": "2026-09-22",
           "currentValue": 331690
+        },
+        {
+          "date": "2026-10-05",
+          "currentValue": 253465
         }
       ]
     },
