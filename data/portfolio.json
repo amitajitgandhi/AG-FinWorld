@@ -1350,7 +1350,7 @@
       "status": "active",
       "id": "e_1790070797478_78noowk",
       "createdAt": "2026-09-22T09:53:17.478Z",
-      "updatedAt": "2026-12-17T16:59:55.766Z",
+      "updatedAt": "2026-12-17T17:00:21.117Z",
       "valueHistory": [
         {
           "date": "2026-09-22",
@@ -1365,6 +1365,12 @@
           "status": "received",
           "receivedDate": "2026-10-19",
           "receivedAmount": 1588
+        },
+        {
+          "id": "c_1797526820654_k4889ln",
+          "dueDate": "2026-11-19",
+          "expectedAmount": 1642,
+          "status": "pending"
         }
       ]
     },
