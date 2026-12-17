@@ -1308,6 +1308,27 @@
           "status": "pending"
         }
       ]
+    },
+    {
+      "member": "Amit",
+      "type": "asset",
+      "category": "Gold",
+      "name": "Physical Gold",
+      "institution": "FAK",
+      "currentValue": 0,
+      "investedValue": 518000,
+      "weightGrams": 35,
+      "status": "active",
+      "id": "e_1797525385179_hif9yhd",
+      "createdAt": "2026-12-17T16:36:25.179Z",
+      "updatedAt": "2026-12-17T16:36:25.179Z",
+      "valueHistory": [
+        {
+          "date": "2026-12-17",
+          "currentValue": 0,
+          "investedValue": 518000
+        }
+      ]
     }
   ],
   "snapshots": [
