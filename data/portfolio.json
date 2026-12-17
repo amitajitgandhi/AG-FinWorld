@@ -1237,7 +1237,7 @@
       "status": "active",
       "id": "e_1787318965807_2xwvmri",
       "createdAt": "2026-08-21T13:29:25.807Z",
-      "updatedAt": "2026-12-17T16:54:45.632Z",
+      "updatedAt": "2026-12-17T16:55:04.151Z",
       "valueHistory": [
         {
           "date": "2026-08-21",
@@ -1309,6 +1309,12 @@
         {
           "id": "c_1797526485163_8drb3bz",
           "dueDate": "2027-07-07",
+          "expectedAmount": 1600,
+          "status": "pending"
+        },
+        {
+          "id": "c_1797526503594_21lu3vh",
+          "dueDate": "2027-08-07",
           "expectedAmount": 1600,
           "status": "pending"
         }
