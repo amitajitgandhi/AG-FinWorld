@@ -1237,7 +1237,7 @@
       "status": "active",
       "id": "e_1787318965807_2xwvmri",
       "createdAt": "2026-08-21T13:29:25.807Z",
-      "updatedAt": "2026-12-17T16:52:27.196Z",
+      "updatedAt": "2026-12-17T16:52:41.993Z",
       "valueHistory": [
         {
           "date": "2026-08-21",
@@ -1258,7 +1258,9 @@
           "id": "c_1797526295202_7jsakg9",
           "dueDate": "2026-11-07",
           "expectedAmount": 1681,
-          "status": "pending"
+          "status": "received",
+          "receivedDate": "2026-11-07",
+          "receivedAmount": 1681
         },
         {
           "id": "c_1797526333419_2a45yz6",
