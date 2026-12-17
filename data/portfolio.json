@@ -56,17 +56,22 @@
       "category": "Home Loan",
       "name": "SBI Loan @ 8.55%",
       "institution": "SBI",
-      "currentValue": 1883490,
+      "currentValue": 1867584,
       "investedValue": 2500000,
-      "interestRate": 8.55,
+      "interestRate": 9.3,
       "notes": "Home Loan",
       "createdAt": "2026-08-13T00:00:00.000Z",
-      "updatedAt": "2026-10-05T20:33:40.811Z",
+      "updatedAt": "2026-12-17T04:51:53.185Z",
       "status": "active",
       "valueHistory": [
         {
           "date": "2026-10-05",
           "currentValue": 1883490,
+          "investedValue": 2500000
+        },
+        {
+          "date": "2026-12-17",
+          "currentValue": 1867584,
           "investedValue": 2500000
         }
       ]
