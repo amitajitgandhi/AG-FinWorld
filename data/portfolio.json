@@ -2144,9 +2144,333 @@
           "currentValue": 204249
         }
       ]
+    },
+    {
+      "seq": 6,
+      "takenAt": "2026-12-17T17:04:52.732Z",
+      "totalAssets": 14102454.4,
+      "totalLiabilities": 1867584,
+      "netWorth": 12234870.4,
+      "byMember": {
+        "Amit": 7893715.81,
+        "Rashmi": 2512389.59,
+        "Ajit": 1363714,
+        "Suvarna": 465051
+      },
+      "byCategory": {
+        "Mutual Fund": 4463529,
+        "Stocks": 349013,
+        "Home Loan": 1867584,
+        "Bank Account": 2458519,
+        "PPF/EPF": 2711403,
+        "Other": 534883,
+        "Bond": 1025002.4,
+        "Fixed Deposit": 2113365,
+        "Gold": 446740
+      },
+      "entries": [
+        {
+          "id": "e1",
+          "member": "Amit",
+          "type": "asset",
+          "category": "Mutual Fund",
+          "name": "Mutual Fund Portfolio",
+          "currentValue": 3173882,
+          "investedValue": 2396883
+        },
+        {
+          "id": "e2",
+          "member": "Rashmi",
+          "type": "asset",
+          "category": "Stocks",
+          "name": "Shares ",
+          "currentValue": 173522,
+          "investedValue": 111556
+        },
+        {
+          "id": "e3",
+          "member": "Amit",
+          "type": "liability",
+          "category": "Home Loan",
+          "name": "SBI Loan @ 8.55%",
+          "currentValue": 1867584,
+          "investedValue": 2500000
+        },
+        {
+          "id": "e4",
+          "member": "Amit",
+          "type": "asset",
+          "category": "Bank Account",
+          "name": "Savings Account",
+          "currentValue": 444934
+        },
+        {
+          "id": "e5",
+          "member": "Amit",
+          "type": "asset",
+          "category": "Bank Account",
+          "name": "Savings Account",
+          "currentValue": 20163
+        },
+        {
+          "id": "e6",
+          "member": "Amit",
+          "type": "asset",
+          "category": "Bank Account",
+          "name": "Savings Account",
+          "currentValue": 10300
+        },
+        {
+          "id": "e7",
+          "member": "Amit",
+          "type": "asset",
+          "category": "PPF/EPF",
+          "name": "EPF Balance",
+          "currentValue": 2711403
+        },
+        {
+          "id": "e8",
+          "member": "Amit",
+          "type": "asset",
+          "category": "Other",
+          "name": "NPS Tier I",
+          "currentValue": 534883,
+          "investedValue": 377041
+        },
+        {
+          "id": "e37",
+          "member": "Amit",
+          "type": "asset",
+          "category": "Bond",
+          "name": "TOPAZ LOANX MONEYVIEW",
+          "currentValue": 98490.7,
+          "investedValue": 98490.7
+        },
+        {
+          "id": "e38",
+          "member": "Amit",
+          "type": "asset",
+          "category": "Bond",
+          "name": "URGO",
+          "currentValue": 100698.76,
+          "investedValue": 100698.76
+        },
+        {
+          "id": "e39",
+          "member": "Amit",
+          "type": "asset",
+          "category": "Bond",
+          "name": "NAVI",
+          "currentValue": 100276.72,
+          "investedValue": 100276.72
+        },
+        {
+          "id": "e40",
+          "member": "Amit",
+          "type": "asset",
+          "category": "Bond",
+          "name": "TOPAZ Upmoney SAGE",
+          "currentValue": 76453.63,
+          "investedValue": 76453.63
+        },
+        {
+          "id": "e10",
+          "member": "Amit",
+          "type": "asset",
+          "category": "Stocks",
+          "name": "Mutual Fund Portfolio",
+          "currentValue": 175491,
+          "investedValue": 153213
+        },
+        {
+          "id": "e12",
+          "member": "Rashmi",
+          "type": "asset",
+          "category": "Bank Account",
+          "name": "Savings Account",
+          "currentValue": 100138
+        },
+        {
+          "id": "e41",
+          "member": "Rashmi",
+          "type": "asset",
+          "category": "Bond",
+          "name": "NAVI FINSERV",
+          "currentValue": 49681.19,
+          "investedValue": 49681.19
+        },
+        {
+          "id": "e42",
+          "member": "Rashmi",
+          "type": "asset",
+          "category": "Bond",
+          "name": "TOPAZ MoneyView",
+          "currentValue": 196280.4,
+          "investedValue": 196280.4
+        },
+        {
+          "id": "e23",
+          "member": "Ajit",
+          "type": "asset",
+          "category": "Bank Account",
+          "name": "Savings Account",
+          "currentValue": 10300
+        },
+        {
+          "id": "e24",
+          "member": "Suvarna",
+          "type": "asset",
+          "category": "Bank Account",
+          "name": "Savings Account",
+          "currentValue": 5100
+        },
+        {
+          "id": "e25",
+          "member": "Suvarna",
+          "type": "asset",
+          "category": "Fixed Deposit",
+          "name": "Mirajgaon FD #1",
+          "currentValue": 59951,
+          "investedValue": 65946
+        },
+        {
+          "id": "e26",
+          "member": "Ajit",
+          "type": "asset",
+          "category": "Fixed Deposit",
+          "name": "Mirajgaon FD #2",
+          "currentValue": 98550,
+          "investedValue": 98550
+        },
+        {
+          "id": "e27",
+          "member": "Ajit",
+          "type": "asset",
+          "category": "Fixed Deposit",
+          "name": "Mirajgaon FD #3",
+          "currentValue": 400000,
+          "investedValue": 400000
+        },
+        {
+          "id": "e28",
+          "member": "Rashmi",
+          "type": "asset",
+          "category": "Fixed Deposit",
+          "name": "Mirajgaon FD #4",
+          "currentValue": 300000,
+          "investedValue": 300000
+        },
+        {
+          "id": "e29",
+          "member": "Suvarna",
+          "type": "asset",
+          "category": "Fixed Deposit",
+          "name": "Mirajgaon FD #5",
+          "currentValue": 200000,
+          "investedValue": 200000
+        },
+        {
+          "id": "e30",
+          "member": "Suvarna",
+          "type": "asset",
+          "category": "Fixed Deposit",
+          "name": "Mirajgaon FD #6",
+          "currentValue": 200000,
+          "investedValue": 200000
+        },
+        {
+          "id": "e31",
+          "member": "Ajit",
+          "type": "asset",
+          "category": "Fixed Deposit",
+          "name": "Mirajgaon FD #7",
+          "currentValue": 200000,
+          "investedValue": 200000
+        },
+        {
+          "id": "e32",
+          "member": "Ajit",
+          "type": "asset",
+          "category": "Fixed Deposit",
+          "name": "Mirajgaon FD #8",
+          "currentValue": 200000,
+          "investedValue": 200000
+        },
+        {
+          "id": "e33",
+          "member": "Ajit",
+          "type": "asset",
+          "category": "Fixed Deposit",
+          "name": "Mirajgaon FD #9",
+          "currentValue": 174749,
+          "investedValue": 174749
+        },
+        {
+          "id": "e34",
+          "member": "Ajit",
+          "type": "asset",
+          "category": "Fixed Deposit",
+          "name": "Mirajgaon FD #10",
+          "currentValue": 174749,
+          "investedValue": 174749
+        },
+        {
+          "id": "e_1786742489534_4adqmyq",
+          "member": "Ajit",
+          "type": "asset",
+          "category": "Fixed Deposit",
+          "name": "HDFC FD",
+          "currentValue": 105366,
+          "investedValue": 105366
+        },
+        {
+          "id": "e_1787146969686_8k9hol0",
+          "member": "Amit",
+          "type": "asset",
+          "category": "Bank Account",
+          "name": "SBI Home Loan",
+          "currentValue": 1867584,
+          "investedValue": 1867584
+        },
+        {
+          "id": "e_1787318965807_2xwvmri",
+          "member": "Rashmi",
+          "type": "asset",
+          "category": "Bond",
+          "name": "Mufin Green",
+          "currentValue": 198872,
+          "investedValue": 198872
+        },
+        {
+          "id": "e_1790070797478_78noowk",
+          "member": "Rashmi",
+          "type": "asset",
+          "category": "Bond",
+          "name": "Creadable A1",
+          "currentValue": 204249
+        },
+        {
+          "id": "e_1797525385179_hif9yhd",
+          "member": "Amit",
+          "type": "asset",
+          "category": "Gold",
+          "name": "Physical Gold",
+          "currentValue": 446740,
+          "investedValue": 518000
+        },
+        {
+          "id": "e_1797525744657_yvuzcg8",
+          "member": "Rashmi",
+          "type": "asset",
+          "category": "Mutual Fund",
+          "name": "Mutual Fund GROWW",
+          "currentValue": 1289647,
+          "investedValue": 1200041
+        }
+      ]
     }
   ],
-  "nextSnapshotSeq": 6,
+  "nextSnapshotSeq": 7,
   "importantDetails": [
     {
       "id": "d1",
