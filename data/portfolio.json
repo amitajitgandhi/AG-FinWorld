@@ -1294,6 +1294,26 @@
           "investedValue": 518000
         }
       ]
+    },
+    {
+      "member": "Rashmi",
+      "type": "asset",
+      "category": "Mutual Fund",
+      "name": "Mutual Fund GROWW",
+      "institution": "HDFC Bank",
+      "currentValue": 1289647,
+      "investedValue": 1200041,
+      "status": "active",
+      "id": "e_1797525744657_yvuzcg8",
+      "createdAt": "2026-12-17T16:42:24.657Z",
+      "updatedAt": "2026-12-17T16:42:24.657Z",
+      "valueHistory": [
+        {
+          "date": "2026-12-17",
+          "currentValue": 1289647,
+          "investedValue": 1200041
+        }
+      ]
     }
   ],
   "snapshots": [
