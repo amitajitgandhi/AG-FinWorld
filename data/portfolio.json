@@ -751,14 +751,14 @@
     },
     {
       "id": "e10",
-      "member": "Rashmi",
+      "member": "Amit",
       "type": "asset",
-      "category": "Mutual Fund",
+      "category": "Stocks",
       "name": "Mutual Fund Portfolio",
-      "currentValue": 920855,
-      "investedValue": 895056,
+      "currentValue": 175491,
+      "investedValue": 153213,
       "createdAt": "2026-08-13T00:00:00.000Z",
-      "updatedAt": "2026-10-05T20:21:03.373Z",
+      "updatedAt": "2026-12-17T16:07:49.563Z",
       "status": "active",
       "valueHistory": [
         {
@@ -770,6 +770,11 @@
           "date": "2026-10-05",
           "currentValue": 920855,
           "investedValue": 895056
+        },
+        {
+          "date": "2026-12-17",
+          "currentValue": 175491,
+          "investedValue": 153213
         }
       ]
     },
