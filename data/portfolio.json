@@ -143,14 +143,18 @@
       "category": "PPF/EPF",
       "name": "EPF Balance",
       "institution": "EPFO",
-      "currentValue": 2601642,
+      "currentValue": 2711403,
       "createdAt": "2026-08-13T00:00:00.000Z",
-      "updatedAt": "2026-10-05T20:08:27.217Z",
+      "updatedAt": "2026-12-17T16:15:14.980Z",
       "status": "active",
       "valueHistory": [
         {
           "date": "2026-10-05",
           "currentValue": 2601642
+        },
+        {
+          "date": "2026-12-17",
+          "currentValue": 2711403
         }
       ]
     },
