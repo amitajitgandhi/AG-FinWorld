@@ -634,41 +634,6 @@
       ]
     },
     {
-      "id": "e11",
-      "member": "Rashmi",
-      "type": "asset",
-      "category": "Stocks",
-      "name": "Shares",
-      "currentValue": 173522,
-      "investedValue": 111556,
-      "createdAt": "2026-08-13T00:00:00.000Z",
-      "updatedAt": "2026-12-17T15:58:05.761Z",
-      "status": "active",
-      "institution": "Kite",
-      "valueHistory": [
-        {
-          "date": "2026-08-19",
-          "currentValue": 156454,
-          "investedValue": 83460
-        },
-        {
-          "date": "2026-09-22",
-          "currentValue": 217100,
-          "investedValue": 144700
-        },
-        {
-          "date": "2026-10-05",
-          "currentValue": 167334,
-          "investedValue": 101016
-        },
-        {
-          "date": "2026-12-17",
-          "currentValue": 173522,
-          "investedValue": 111556
-        }
-      ]
-    },
-    {
       "id": "e12",
       "member": "Rashmi",
       "type": "asset",
