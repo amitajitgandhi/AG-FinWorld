@@ -165,16 +165,21 @@
       "category": "Other",
       "name": "NPS Tier I",
       "institution": "NPS Trust",
-      "currentValue": 482540,
+      "currentValue": 534883,
       "createdAt": "2026-08-13T00:00:00.000Z",
-      "updatedAt": "2026-10-05T20:09:53.193Z",
+      "updatedAt": "2026-12-17T16:16:56.647Z",
       "status": "active",
-      "investedValue": 366988,
+      "investedValue": 377041,
       "valueHistory": [
         {
           "date": "2026-10-05",
           "currentValue": 482540,
           "investedValue": 366988
+        },
+        {
+          "date": "2026-12-17",
+          "currentValue": 534883,
+          "investedValue": 377041
         }
       ]
     },
