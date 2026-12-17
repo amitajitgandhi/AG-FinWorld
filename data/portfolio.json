@@ -197,7 +197,7 @@
       "maturityAmount": 13900,
       "notes": "ISIN INE2V4Q15027, 100000 units. Real coupon history confirmed 17-Aug-2026.",
       "createdAt": "2026-08-15T00:00:00.000Z",
-      "updatedAt": "2026-12-17T16:26:57.517Z",
+      "updatedAt": "2026-12-17T16:27:58.817Z",
       "status": "active",
       "valueHistory": [
         {
@@ -240,7 +240,9 @@
         {
           "id": "e37-c5",
           "dueDate": "2026-11-20",
-          "status": "pending"
+          "status": "received",
+          "receivedDate": "2026-11-20",
+          "receivedAmount": 12695
         },
         {
           "id": "e37-c6",
