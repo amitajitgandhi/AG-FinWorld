@@ -2671,7 +2671,15 @@
       "updatedAt": "2026-08-17T00:00:00.000Z"
     }
   ],
-  "udhar": [],
+  "udhar": [
+    {
+      "name": "Amit D",
+      "amount": 50000,
+      "dueDate": "2027-01-15",
+      "id": "u_1798659195796_9zrzj7v",
+      "createdAt": "2026-12-30T19:33:15.796Z"
+    }
+  ],
   "settings": {
     "goldPricePerGram": 12764,
     "goldPriceUpdatedAt": "2026-12-17T16:37:11.908Z"
